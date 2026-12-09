@@ -7089,6 +7089,7 @@ iframe {
 .about-page .tech-stack-grid,
 .about-page .ai-workspace-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:34px; }
 .about-page .ai-workspace-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.about-page .tech-stack-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .about-page .tech-stack-card,
 .about-page .ai-workspace-card { min-width:0; padding:28px; border:1px solid var(--border); border-radius:var(--radius-lg); background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018)); transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease); }
 .about-page .tech-stack-card:hover,

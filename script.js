@@ -2450,7 +2450,7 @@ const translations = {
             "AI-assisted software <span>development.</span>",
 
         about_hero_desc:
-            "I build practical digital products with modern web technologies and AI-assisted development — combining cloud models, local models, and hands-on code review.",
+            "I build practical digital products — web applications and native iOS apps in Swift — with AI-assisted development, combining cloud models, local models, and hands-on code review.",
 
         about_meta_name_label:
             "NAME",
@@ -2459,7 +2459,7 @@ const translations = {
             "CURRENT FOCUS",
 
         about_meta_focus:
-            "HTML · CSS · JavaScript · React · TypeScript · AI მოდელები",
+            "Software · AI · iOS · Swift · SwiftUI · JavaScript · React · TypeScript · 3D",
 
         about_intro_kicker:
             "PROFESSIONAL PROFILE",
@@ -2471,7 +2471,7 @@ const translations = {
             "I combine product thinking, modern web development, and AI-assisted workflows to build and improve digital products.",
 
         about_intro_text_1:
-            "I’m Tornike Dolidze, a software developer focused on building web applications, interactive interfaces, and practical digital tools.",
+            "I’m Tornike Dolidze, a software developer focused on building web applications, native iOS apps with Swift and SwiftUI, interactive interfaces, and practical digital tools.",
 
         about_intro_text_2:
             "I work with AI as a development partner — using cloud and local models for research, implementation, debugging, and review while keeping testing and understanding of the code central to the process.",
@@ -2596,6 +2596,9 @@ const translations = {
         stack_kicker: "TECH STACK & TOOLING",
         stack_title: "The tools behind the work.",
         stack_intro: "A practical toolkit for building, testing, iterating, and shipping software — with AI integrated into the workflow.",
+        stack_ios_label: "iOS / MOBILE",
+        stack_ios_title: "Native iOS apps",
+        stack_ios_desc: "iPhone and iPad apps built with Swift and SwiftUI — from interface and app logic to testing in the simulator and on device.",
         stack_frontend_label: "FRONTEND",
         stack_frontend_title: "Web interfaces",
         stack_frontend_desc: "Responsive interfaces, component-based UI, and interactive browser experiences.",
@@ -2691,6 +2694,9 @@ const translations = {
 
         experience_skill_web:
             "Web Development",
+
+        experience_skill_ios:
+            "iOS Development",
 
         experience_skill_code:
             "Code Improvement",
@@ -3579,7 +3585,7 @@ project_appointly_preview:
             "AI-ით მხარდაჭერილი პროგრამული <span>დეველოპმენტი.</span>",
 
         about_hero_desc:
-            "ვქმნი პრაქტიკულ ციფრულ პროდუქტებს თანამედროვე ვებტექნოლოგიებითა და AI-ით მხარდაჭერილი დეველოპმენტით — ქლაუდ და ლოკალური მოდელების გამოყენებით, კოდის შემოწმებასთან ერთად.",
+            "ვქმნი პრაქტიკულ ციფრულ პროდუქტებს — ვებაპლიკაციებსა და Swift-ზე დაწერილ iOS აპლიკაციებს — AI-ით მხარდაჭერილი დეველოპმენტით, ქლაუდ და ლოკალური მოდელების გამოყენებით, კოდის შემოწმებასთან ერთად.",
 
         about_meta_name_label:
             "სახელი",
@@ -3588,7 +3594,7 @@ project_appointly_preview:
             "მიმდინარე ფოკუსი",
 
         about_meta_focus:
-            "AI · Software · 3D",
+            "პროგრამული უზრუნველყოფა · AI · iOS · Swift · SwiftUI · JavaScript · React · TypeScript · 3D",
 
         about_intro_kicker:
             "პროფესიული პროფილი",
@@ -3600,7 +3606,7 @@ project_appointly_preview:
             "ვაერთიანებ პროდუქტის ხედვას, თანამედროვე ვებდეველოპმენტსა და AI-ით მხარდაჭერილ სამუშაო პროცესს ციფრული პროდუქტების შესაქმნელად და გასაუმჯობესებლად.",
 
         about_intro_text_1:
-            "მე ვარ თორნიკე დოლიძე — პროგრამული დეველოპერი, რომელიც ვებაპლიკაციებზე, ინტერაქტიულ ინტერფეისებსა და პრაქტიკულ ციფრულ ხელსაწყოებზე მუშაობს.",
+            "მე ვარ თორნიკე დოლიძე — პროგრამული დეველოპერი, რომელიც ვებაპლიკაციებზე, Swift-ითა და SwiftUI-ით შექმნილ iOS აპლიკაციებზე, ინტერაქტიულ ინტერფეისებსა და პრაქტიკულ ციფრულ ხელსაწყოებზე მუშაობს.",
 
         about_intro_text_2:
             "AI-ს განვითარების პარტნიორად ვიყენებ — ქლაუდ და ლოკალურ მოდელებს კვლევისთვის, იმპლემენტაციისთვის, დებაგინგისა და კოდის გადახედვისთვის; ამ პროცესში ტესტირება და კოდის გააზრება მთავარ პრიორიტეტად რჩება.",
@@ -3731,6 +3737,9 @@ project_appointly_preview:
         stack_kicker: "ტექნოლოგიები და ხელსაწყოები",
         stack_title: "ხელსაწყოები, რომლებითაც ვმუშაობ.",
         stack_intro: "პრაქტიკული ტექნოლოგიური ნაკრები პროგრამული პროდუქტების შესაქმნელად, შესამოწმებლად, გასაუმჯობესებლად და გასაშვებად — AI ინტეგრირებულია სამუშაო პროცესში.",
+        stack_ios_label: "iOS / მობილური",
+        stack_ios_title: "iOS აპლიკაციები",
+        stack_ios_desc: "ნატიური iPhone და iPad აპლიკაციები Swift-ითა და SwiftUI-ით — ინტერფეისიდან და აპის ლოგიკიდან სიმულატორსა და მოწყობილობაზე ტესტირებამდე.",
         stack_frontend_label: "FRONTEND",
         stack_frontend_title: "ვებინტერფეისები",
         stack_frontend_desc: "ადაპტირებადი ინტერფეისები, კომპონენტებზე დაფუძნებული UI და ინტერაქტიული ვებგამოცდილება.",
@@ -3823,6 +3832,9 @@ project_appointly_preview:
 
         experience_skill_web:
             "ვებ დეველოპმენტი",
+
+        experience_skill_ios:
+            "iOS დეველოპმენტი",
 
         experience_skill_code:
             "კოდის გაუმჯობესება",
