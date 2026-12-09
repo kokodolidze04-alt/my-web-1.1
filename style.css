@@ -7798,3 +7798,240 @@ body.audience-modal-open {
 html.i18n-pending body {
     visibility: hidden;
 }
+
+
+/* =========================================================
+   32. PHONE & TABLET COMPACT PASS
+   Readable minimum text sizes, nav links you can tap,
+   and tighter vertical spacing on small screens.
+========================================================= */
+
+/* ---------- TABLET (601px – 1024px) ---------- */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .lang-btn {
+        min-width: 38px;
+        min-height: 34px;
+        font-size: 11px;
+    }
+
+    /* Labels: never smaller than 10px */
+    .hero-eyebrow,
+    .section-kicker,
+    .card-eyebrow,
+    .service-feature-kicker,
+    .service-visual-caption,
+    .popular-badge,
+    .card-section h4,
+    .price span,
+    .footer-inner p,
+    .footer-nav a {
+        font-size: 10px;
+    }
+
+    /* Buttons keep their natural width instead of stretching */
+    .home-hero-actions {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .home-hero-actions .primary-btn,
+    .home-hero-actions .secondary-btn,
+    .hero-buttons .primary-btn,
+    .home-final-cta .primary-btn {
+        width: auto;
+    }
+
+    .home-section {
+        padding: 64px 0;
+    }
+
+    .home-hero-description,
+    .hero p {
+        font-size: 15px;
+    }
+}
+
+
+/* ---------- PHONE (up to 600px) ---------- */
+
+@media (max-width: 600px) {
+
+    :root {
+        --nav-height: 96px;
+    }
+
+    /* NAV: logo + language on top, links on a second row */
+
+    .navbar {
+        flex-wrap: wrap;
+        row-gap: 4px;
+        padding: 10px 16px 6px;
+    }
+
+    .logo {
+        min-height: 38px;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+    }
+
+    .nav-links {
+        flex: 1 0 100%;
+    }
+
+    .nav-links ul {
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 2px;
+        font-size: 13px;
+    }
+
+    .nav-links li:has(> .lang-btn) {
+        position: absolute;
+        top: 10px;
+        right: 16px;
+    }
+
+    .lang-btn {
+        min-width: 42px;
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    /* SMALL LABELS: never smaller than 11px */
+
+    .hero-eyebrow,
+    .section-kicker,
+    .about-introduction .section-kicker,
+    .card-eyebrow,
+    .service-feature-kicker,
+    .service-visual-caption,
+    .project-preview-label,
+    .project-status-live,
+    .project-status-development,
+    .project-card-number,
+    .project-concept-caption,
+    .project-tech-stack span,
+    .popular-badge,
+    .faq-number,
+    .consult-intro-line small,
+    .section-title > span,
+    .card-section h4,
+    .price span,
+    .social-title,
+    .circle-btn span,
+    .form-note,
+    .about-experience-skills span,
+    .final-project-badge,
+    .service-feature-tags span,
+    .position-point > span,
+    .process-card > span,
+    .hero-note,
+    .hero-person span,
+    .contact-method small,
+    .info-row small {
+        font-size: 11px;
+    }
+
+    .footer-inner p,
+    .footer-nav a,
+    .input-group label,
+    .details-btn,
+    .back-btn span {
+        font-size: 12px;
+    }
+
+    /* BODY TEXT */
+
+    .home-hero-description,
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* HERO */
+
+    .home-hero {
+        padding: calc(var(--nav-height) + 36px) 20px 56px;
+    }
+
+    .home-hero h1,
+    .hero h1,
+    .contact-page-header h1,
+    .consult-intro h1 {
+        font-size: 30px;
+        line-height: 1.15;
+    }
+
+    .home-hero h1 {
+        margin-bottom: 20px;
+    }
+
+    .home-hero-description {
+        margin-bottom: 28px;
+    }
+
+    .hero {
+        padding: 36px 20px 56px;
+    }
+
+    /* SECTIONS */
+
+    .home-section {
+        padding: 56px 0;
+    }
+
+    .pricing-section {
+        padding: 48px 0 56px;
+    }
+
+    .home-section-heading h2,
+    .positioning-copy h2,
+    .section-title h2 {
+        font-size: 26px;
+    }
+
+    .service-feature-visual {
+        height: 150px;
+        min-height: 0;
+    }
+
+    .home-final-cta {
+        margin: 16px auto 56px;
+        padding: 28px 22px;
+    }
+
+    /* CONTACT & CONSULT PAGES */
+
+    .contact-page-main,
+    .consult-main {
+        padding: calc(var(--nav-height) + 24px) 18px 56px;
+    }
+
+    .contact-page-header {
+        margin: 24px 0 28px;
+    }
+
+    .consult-back {
+        margin-bottom: 28px;
+    }
+
+    .contact-method span {
+        font-size: 13px;
+    }
+}
