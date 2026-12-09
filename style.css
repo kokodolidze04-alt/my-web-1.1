@@ -7793,3 +7793,8 @@ body.audience-modal-open {
         padding: 24px 22px 26px;
     }
 }
+
+/* Hide the page until script.js applies the Georgian text */
+html.i18n-pending body {
+    visibility: hidden;
+}

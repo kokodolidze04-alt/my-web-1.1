@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const sessionKey = "kokos-web-audience-modal-seen";
 
         const updateAudienceModalLanguage = () => {
-            const lang = localStorage.getItem("kokos-lang") === "ka" ? "ka" : "en";
+            const lang = localStorage.getItem("kokos-lang") === "en" ? "en" : "ka";
 
             modalCopyNodes.forEach(node => {
                 node.textContent = node.getAttribute(`data-modal-${lang}`);
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     let currentLang =
-        localStorage.getItem("kokos-lang") || "en";
+        localStorage.getItem("kokos-lang") || "ka";
 
 
     // =====================================================
@@ -2282,7 +2282,7 @@ const translations = {
             "KOKOS-LAB · DIGITAL STUDIO",
 
         home_hero_title:
-            "Digital experiences<br>built to<span>stand out.</span>",
+            "Digital experiences<br>built to <span>stand out.</span>",
 
         home_hero_desc:
             "I build modern websites and create 3D product visuals that turn ideas into polished digital experiences.",
@@ -2581,12 +2581,6 @@ const translations = {
         project_ai_desc:
             "Building and training local artificial intelligence systems.",
 
-        project_papers_desc:
-            "A modern document application designed for macOS.",
-
-        project_appointly_desc:
-            "A booking and client management system with appointment scheduling, service management, a weekly calendar, and reporting.",
-
         about_goals_kicker:
             "FUTURE",
 
@@ -2713,9 +2707,6 @@ const translations = {
         about_cta_button:
             "Back to KOKOS-LAB",
 
-        consult_page_title:
-            "KOKOS-LAB | Free Consultation",
-
         consult_back:
             "Back to Web Development",
 
@@ -2782,9 +2773,6 @@ const translations = {
         consultation_message_placeholder:
             "Tell me about your project...",
 
-        cont_page_title:
-            "KOKOS-LAB | Contact",
-
         cont_back_home:
             "Back to Home",
 
@@ -2847,6 +2835,15 @@ const translations = {
 
         cont_lbl_message:
             "How can I help you?",
+
+        cont_placeholder_name:
+            "John Doe",
+
+        cont_placeholder_email:
+            "john@example.com",
+
+        cont_placeholder_message:
+            "Tell me about your project...",
 
         cont_btn_send:
             "Send via Email",
@@ -3130,37 +3127,6 @@ const translations = {
         cta_desc:
             "Tell me about your project and I'll help you choose the right approach.",
 
-courses_page_title: "KOKOS-LAB | 3D Courses",
-course_kicker: "EDUCATION & MENTORSHIP",
-course_section_title: "3D Modeling Courses",
-course_section_desc: "Learn 3D graphics, modeling, and sculpting from scratch to professional level.",
-course_includes_title: "What you will learn:",
-course_btn_register: "Enroll in Course",
-
-course_1_title: "Modeling Basics",
-course_1_duration: "10 Lectures · 2 Meetings per week",
-course_1_p1: "Installing Blender & setting up helper components",
-course_1_p2: "Importing objects & utilizing workspace tools",
-course_1_p3: "Applying essential modeling tools",
-course_1_p4: "Fundamentals of texturing & materials",
-course_1_p5: "Working with camera principles & framing",
-course_1_p6: "Final project rendering & output",
-course_1_cert: "Certificate issued upon completion",
-
-course_2_title: "Modeling + Sculpting",
-course_2_duration: "12 Lectures · 3 Meetings per week",
-course_2_badge: "PRO COURSE",
-course_2_p1: "Installing Blender & setting up helper components",
-course_2_p2: "Importing objects & utilizing workspace tools",
-course_2_p3: "Applying essential modeling tools",
-course_2_p4: "Fundamentals of texturing & materials",
-course_2_p5: "Working with camera principles & framing",
-course_2_p6: "Core principles of 3D Sculpting",
-course_2_p7: "Lighting, shadows & atmospheric work",
-course_2_p8: "Constructing complex hybrid scenes",
-course_2_p9: "Composition setup & high-end final rendering",
-course_2_cert: "Certificate + Recommendation Letter",
-
 // COURSES PAGE TRANSLATIONS
         courses_page_title: "KOKOS-LAB | 3D Courses",
         course_kicker: "EDUCATION & MENTORSHIP",
@@ -3326,41 +3292,14 @@ opportunity_process_text:
 
 
     
-project_live_status:
-    "LIVE DEMO",
-
-project_development_status:
-    "IN DEVELOPMENT",
-
-project_businessos_title:
-    "BusinessOS",
-
-project_businessos_desc:
-    "A business management platform for organizing employees, projects, tasks, and workflows.",
-
 project_papers_title:
     "PAPERS",
 
 project_papers_desc:
     "A modern macOS writing application focused on page-based editing and a refined user experience.",
 
-project_appointly_title:
-    "Appointly",
-
-project_appointly_desc:
-    "A booking and client management system with appointment scheduling, service management, a weekly calendar, and reporting.",
-
-project_open_demo:
-    "Open Live Demo",
-
-project_preview_soon:
-    "Project Preview Coming Soon",
-
 project_papers_preview:
     "A focused writing experience.",
-
-project_appointly_preview:
-    "Appointment booking and client management, in one workspace.",
 
     
     project_live_status:
@@ -3405,41 +3344,14 @@ project_appointly_preview:
 
     ka: {
 
-project_live_status:
-    "ცოცხალი დემო",
-
-project_development_status:
-    "დამუშავების პროცესში",
-
-project_businessos_title:
-    "BusinessOS",
-
-project_businessos_desc:
-    "ბიზნესის მართვის პლატფორმა თანამშრომლების, პროექტების, ამოცანებისა და სამუშაო პროცესების ორგანიზებისთვის.",
-
 project_aurelia_title:
     "AURELIA — ძვირფასეულობა",
 
 project_aurelia_desc:
     "დახვეწილი საიუველირო მაღაზია პროდუქციის დათვალიერების, ძიებისა და ფილტრაციის, დეტალური აღწერების, კალათისა და დემო შეკვეთის გაფორმების ფუნქციებით.",
 
-project_appointly_title:
-    "Appointly",
-
-project_appointly_desc:
-    "ჯავშნებისა და კლიენტების მართვის სისტემა სერვისების მართვით, კვირის კალენდრითა და ანგარიშგებით.",
-
-project_open_demo:
-    "დემო ვერსიის გახსნა",
-
-project_preview_soon:
-    "პროექტის პრევიუ მალე",
-
 project_aurelia_preview:
     "ძვირფასეულობა · მარადიული ელეგანტურობა",
-
-project_appointly_preview:
-    "ჯავშნები და კლიენტები — ერთ სამუშაო სივრცეში.",
 
 
 project_live_status:
@@ -3457,14 +3369,8 @@ project_businessos_desc:
 project_papers_title:
     "PAPERS",
 
-project_papers_desc:
-    "თანამედროვე macOS აპლიკაცია დოკუმენტების გვერდებად რედაქტირებისა და კომფორტული წერისთვის.",
-
 project_appointly_title:
     "Appointly",
-
-project_appointly_desc:
-    "ჯავშნებისა და კლიენტების მართვის სისტემა სერვისების მართვით, კვირის კალენდრითა და ანგარიშგებით.",
 
 project_open_demo:
     "დემო ვერსიის გახსნა",
@@ -3915,6 +3821,12 @@ project_appointly_preview:
         experience_desc:
             "ვმუშაობ კლიენტებთან, ძირითადად საერთაშორისო ბაზრიდან, რათა შევქმნა და გავაუმჯობესო ვებსაიტები და ციფრული პროდუქტები.",
 
+        experience_skill_web:
+            "ვებ დეველოპმენტი",
+
+        experience_skill_code:
+            "კოდის გაუმჯობესება",
+
         experience_desc_2:
             "ჩემი სამუშაო მოიცავს ვებსაიტების ნულიდან შექმნას, არსებული კოდბეისების გაუმჯობესებას, ფუნქციონალისა და სტრუქტურის დახვეწას, პრობლემების გამოსწორებას და იდეების ფუნქციურ ციფრულ გამოცდილებად ქცევაში დახმარებას.",
 
@@ -3931,9 +3843,6 @@ project_appointly_preview:
 
         about_cta_button:
             "KOKOS-LAB-ზე დაბრუნება",
-
-        consult_page_title:
-            "KOKOS-LAB | უფასო კონსულტაცია",
 
         consult_back:
             "ვებ დეველოპმენტზე დაბრუნება",
@@ -4001,9 +3910,6 @@ project_appointly_preview:
         consultation_message_placeholder:
             "მომიყევი შენი პროექტის შესახებ...",
 
-        cont_page_title:
-            "KOKOS-LAB | კონტაქტი",
-
         cont_back_home:
             "მთავარზე დაბრუნება",
 
@@ -4066,6 +3972,15 @@ project_appointly_preview:
 
         cont_lbl_message:
             "როგორ შემიძლია დაგეხმარო?",
+
+        cont_placeholder_name:
+            "გიორგი ბერიძე",
+
+        cont_placeholder_email:
+            "giorgi@example.com",
+
+        cont_placeholder_message:
+            "მომიყევი შენი პროექტის შესახებ...",
 
         cont_btn_send:
             "გაგზავნა ელფოსტით",
@@ -4350,37 +4265,6 @@ project_appointly_preview:
             "მომიყევი შენი პროექტის შესახებ და დაგეხმარები სწორი მიმართულების არჩევაში.",
 
 
-            courses_page_title: "KOKOS-LAB | 3D კურსები",
-course_kicker: "სწავლება და მენტორობა",
-course_section_title: "3D მოდელირების კურსები",
-course_section_desc: "შეისწავლეთ 3D გრაფიკა, მოდელირება და სკულპტინგი ნულიდან პროფესიონალ დონემდე.",
-course_includes_title: "რას ისწავლი:",
-course_btn_register: "კურსზე რეგისტრაცია",
-
-course_1_title: "მოდელირების საფუძვლები",
-course_1_duration: "10-ლექცია · კვირაში 2 შეხვედრა",
-course_1_p1: "Blender-ის ინსტალაცია და დამხმარე კომპონენტების დაყენება",
-course_1_p2: "ობიექტების შემოტანა და მათზე ხელსაწყოების გამოყენება",
-course_1_p3: "მოდელირების ინსტრუმენტების გამოყენება",
-course_1_p4: "ტექსტურირების საბაზისო ელემენტები",
-course_1_p5: "კამერასთან მუშაობის პრინციპები",
-course_1_p6: "პროექტის საბოლოო რენდერი",
-course_1_cert: "კურსის ბოლოს გაიცემა სერტიფიკატი",
-
-course_2_title: "მოდელირება + სკულპტინგი",
-course_2_duration: "12-ლექცია · კვირაში 3 შეხვედრა",
-course_2_badge: "PRO კურსი",
-course_2_p1: "Blender-ის ინსტალაცია და დამხმარე კომპონენტების დაყენება",
-course_2_p2: "ობიექტების შემოტანა და მათზე ხელსაწყოების გამოყენება",
-course_2_p3: "მოდელირების ინსტრუმენტების გამოყენება",
-course_2_p4: "ტექსტურირების საბაზისო ელემენტები",
-course_2_p5: "კამერასთან მუშაობის პრინციპები",
-course_2_p6: "სკულპტირების პრინციპები",
-course_2_p7: "შუქ-ჩრდილებზე მუშაობა",
-course_2_p8: "ჰიბრიდული სცენების აწყობა",
-course_2_p9: "კომპოზიციის აწყობა და საბოლოო რენდერი",
-course_2_cert: "სერტიფიკატი + რეკომენდაციის წერილი",
-
 // COURSES PAGE TRANSLATIONS
         courses_page_title: "KOKOS-LAB | 3D კურსები",
         course_kicker: "სწავლება და მენტორობა",
@@ -4558,7 +4442,7 @@ function updateLanguage(lang) {
         lang !== "en" &&
         lang !== "ka"
     ) {
-        lang = "en";
+        lang = "ka";
     }
 
     currentLang = lang;
@@ -4649,6 +4533,10 @@ function updateLanguage(lang) {
         }
 
     }
+
+    document.documentElement.classList.remove(
+        "i18n-pending"
+    );
 
     const langBtn =
         document.getElementById(
