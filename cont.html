@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="UTF-8">
-    <script>try{var d=document.documentElement,t=localStorage.getItem("kokos-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t;d.classList.add("js-motion");setTimeout(function(){if(!window.__kokosMotion)d.classList.remove("js-motion")},3000);var q=function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone&&v.updateCallbackDone.catch(function(){})}};addEventListener("pageswap",q);addEventListener("pagereveal",q)}catch(e){}</script>
+    <script>try{var d=document.documentElement,t=localStorage.getItem("kokos-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}d.dataset.theme=t;d.classList.add("js-motion");setTimeout(function(){if(!window.__kokosMotion)d.classList.remove("js-motion")},3000);var q=function(e){var v=e.viewTransition;if(v){if(e.type==="pagereveal"){d.classList.add("vt-arrival");v.finished.then(function(){d.classList.remove("vt-arrival")},function(){d.classList.remove("vt-arrival")})}v.ready.catch(function(){});v.finished.catch(function(){});v.updateCallbackDone&&v.updateCallbackDone.catch(function(){})}};addEventListener("pageswap",q);addEventListener("pagereveal",q)}catch(e){}</script>
 
     <!-- ქართული ტექსტის ჩასმამდე გვერდი დამალულია, რომ ინგლისური არ აციმციმდეს -->
     <script>try{if(localStorage.getItem("kokos-lang")!=="en"){document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},2500)}}catch(e){}</script>

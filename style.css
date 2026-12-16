@@ -9018,11 +9018,10 @@ html[data-theme="light"] .about-introduction .home-section-heading .section-kick
 
 
 /* =========================================================
-   36. PAGE TRANSITIONS (myweb 4.13)
-   Deliberately light: only opacity and transform, which the
-   GPU animates without repainting. The nav bar stays still;
-   the old page fades out quickly, the new one fades in and
-   its hero runs its own staggered entrance.
+   36. PAGE TRANSITIONS (myweb 4.14) — "card stack"
+   The page you leave sinks back and dims; the next page
+   slides up over it like a card. The nav bar stays still.
+   Only transform and opacity animate, so the GPU does it.
    Fallback for browsers without cross-document View
    Transitions: html.page-leaving (motion.js).
 ========================================================= */
@@ -9036,12 +9035,34 @@ html.theme-switching .navbar {
     view-transition-name: none;
 }
 
+html:not(.theme-switching)::view-transition {
+    background: #000;
+}
+
+html[data-theme="light"]:not(.theme-switching)::view-transition {
+    background: #c9ced6;
+}
+
+html:not(.theme-switching)::view-transition-group(root) {
+    animation-duration: 0.8s;
+}
+
 html:not(.theme-switching)::view-transition-old(root) {
-    animation: pageOut 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+    animation: pageSink 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    transform-origin: 50% 0;
 }
 
 html:not(.theme-switching)::view-transition-new(root) {
-    animation: pageIn 0.42s cubic-bezier(0, 0, 0.2, 1) 0.06s both;
+    animation: pageRise 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+    box-shadow:
+        0 -1px 0 rgba(0,240,255,0.45),
+        0 -40px 90px rgba(0,0,0,0.55);
+}
+
+html[data-theme="light"]:not(.theme-switching)::view-transition-new(root) {
+    box-shadow:
+        0 -1px 0 rgba(7,113,127,0.4),
+        0 -30px 80px rgba(15,18,24,0.22);
 }
 
 ::view-transition-group(site-nav),
@@ -9053,22 +9074,37 @@ html:not(.theme-switching)::view-transition-new(root) {
     display: none;
 }
 
-@keyframes pageOut {
-    to { opacity: 0; }
-}
-
-@keyframes pageIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+@keyframes pageSink {
+    to {
+        transform: translateY(-4%) scale(0.92);
+        opacity: 0.35;
     }
 }
 
-/* fallback */
+@keyframes pageRise {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: none;
+    }
+}
+
+/* arriving with the card slide: the page is already moving,
+   so the hero does not play its own entrance on top of it */
+html.vt-arrival :is(.home-hero-content, .hero-text, .contact-page-header, .consult-intro, .about-hero-content) > *,
+html.vt-arrival .hero-orbit {
+    animation: none;
+}
+
+/* fallback: sink the page, the next one slides in */
 html.page-leaving main,
 html.page-leaving footer {
+    transform: translateY(-2%) scale(0.96);
     opacity: 0;
-    transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1);
+    transition:
+        transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

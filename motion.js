@@ -452,7 +452,7 @@
 
             event.preventDefault();
             root.classList.add("page-leaving");
-            window.setTimeout(() => { location.href = url.href; }, 180);
+            window.setTimeout(() => { location.href = url.href; }, 340);
         });
 
         // back/forward cache: never come back to a faded page
