@@ -4933,6 +4933,17 @@ updateLanguage(
 
         let fontSize = 14;
 
+        const readMatrixColor = () =>
+            getComputedStyle(document.documentElement)
+                .getPropertyValue("--matrix-color").trim() || "#00f0ff";
+
+        let matrixColor = readMatrixColor();
+
+        document.addEventListener("kokos:themechange", () => {
+            matrixColor = readMatrixColor();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
 
         function resizeMatrix() {
 
@@ -4980,20 +4991,13 @@ updateLanguage(
 
         function drawMatrix() {
 
-            ctx.fillStyle =
-                "rgba(0, 0, 0, 0.05)";
+            // ფეიდი გამჭვირვალობით: ტილო არ შავდება და ნათელ თემაზეც მუშაობს
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.06)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = "source-over";
 
-
-            ctx.fillRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-
-            ctx.fillStyle =
-                "#00f0ff";
+            ctx.fillStyle = matrixColor;
 
 
             ctx.font =
