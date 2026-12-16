@@ -7866,9 +7866,9 @@ html.i18n-pending body {
 /* ---------- Background: faint, fades toward the bottom ---------- */
 
 #matrix-canvas {
-    opacity: 0.09;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
-            mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.35) 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.35) 100%);
 }
 
 
@@ -8261,5 +8261,248 @@ html[lang="ka"] h3 {
     .course-hero-actions .primary-btn,
     .course-hero-actions .secondary-btn {
         flex: 1 1 100%;
+    }
+}
+
+
+
+/* =========================================================
+   34. HOME HERO SHOWCASE (myweb 4.8)
+   Right side of the hero: project window, code card, 3D cube.
+========================================================= */
+
+.hero-showcase {
+    display: none;
+}
+
+@media (min-width: 1100px) {
+
+    .home-hero-content {
+        width: min(700px, 58%);
+    }
+
+    .home-hero h1 {
+        max-width: 700px;
+    }
+
+    .hero-orbit {
+        right: 0;
+        opacity: 0.55;
+    }
+
+    .hero-orbit .orbit-core {
+        display: none;
+    }
+
+    .hero-showcase {
+        position: absolute;
+        right: 40px;
+        top: 50%;
+        z-index: 1;
+        display: block;
+        width: clamp(380px, 34vw, 500px);
+        aspect-ratio: 1 / 0.92;
+        transform: translateY(-46%);
+        color: inherit;
+        text-decoration: none;
+        animation: showcaseIn 0.9s var(--ease) both 0.15s;
+    }
+}
+
+@keyframes showcaseIn {
+    from { opacity: 0; transform: translateY(-42%); }
+    to   { opacity: 1; transform: translateY(-46%); }
+}
+
+/* Browser window with the BusinessOS dashboard */
+
+.showcase-window {
+    position: absolute;
+    top: 6%;
+    left: 0;
+    width: 88%;
+    min-height: 0;
+    height: 66%;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    box-shadow:
+        0 40px 90px rgba(0,0,0,0.55),
+        0 0 0 1px rgba(0,240,255,0.05),
+        0 0 60px rgba(0,240,255,0.08);
+    transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+    transition: transform 0.6s var(--ease), border-color 0.6s var(--ease);
+}
+
+.hero-showcase:hover .showcase-window {
+    transform: perspective(1400px) rotateY(-4deg) rotateX(1deg) translateY(-4px);
+    border-color: rgba(0,240,255,0.3);
+}
+
+.showcase-url {
+    margin-left: 10px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    color: #8d98a5;
+    font-size: 11px;
+}
+
+.showcase-window .project-preview-content {
+    min-height: 0;
+}
+
+/* Floating code card */
+
+.showcase-code {
+    position: absolute;
+    top: 50%;
+    right: -2%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    background: rgba(10,13,18,0.88);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    color: #c9d1d9;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    white-space: nowrap;
+    animation: showcaseFloat 7s ease-in-out infinite;
+}
+
+.showcase-code .indent {
+    padding-left: 14px;
+}
+
+.showcase-code b {
+    color: #7ee7f0;
+    font-weight: 500;
+}
+
+.showcase-code i {
+    color: #c4a7ff;
+    font-style: normal;
+}
+
+.showcase-code em {
+    color: #9ff5cf;
+    font-style: normal;
+}
+
+/* Floating 3D cube card */
+
+.showcase-cube-card {
+    position: absolute;
+    left: 6%;
+    bottom: 2%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px 14px 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    background: rgba(10,13,18,0.9);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    animation: showcaseFloat 8s ease-in-out infinite reverse;
+}
+
+.showcase-cube-stage {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: radial-gradient(circle, rgba(157,120,255,0.22), transparent 70%);
+    perspective: 400px;
+}
+
+.showcase-cube {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    transform-style: preserve-3d;
+    animation: cubeSpin 9s linear infinite;
+}
+
+.showcase-cube .face {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid rgba(190,165,255,0.9);
+    background: rgba(140,110,255,0.12);
+}
+
+.showcase-cube .front  { transform: translateZ(13px); }
+.showcase-cube .back   { transform: rotateY(180deg) translateZ(13px); }
+.showcase-cube .right  { transform: rotateY(90deg) translateZ(13px); }
+.showcase-cube .left   { transform: rotateY(-90deg) translateZ(13px); }
+.showcase-cube .top    { transform: rotateX(90deg) translateZ(13px); }
+.showcase-cube .bottom { transform: rotateX(-90deg) translateZ(13px); }
+
+.showcase-cube-label {
+    color: #e6e0ff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Caption tag */
+
+.showcase-tag {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border: 1px solid rgba(119,243,192,0.25);
+    border-radius: 999px;
+    background: rgba(8,20,16,0.85);
+    color: #9ff5cf;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.showcase-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3ee6a0;
+    box-shadow: 0 0 10px #3ee6a0;
+}
+
+@keyframes showcaseFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes cubeSpin {
+    from { transform: rotateX(-22deg) rotateY(0deg); }
+    to   { transform: rotateX(-22deg) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-showcase,
+    .showcase-code,
+    .showcase-cube-card,
+    .showcase-cube {
+        animation: none;
+    }
+
+    .hero-showcase {
+        transform: translateY(-46%);
+    }
+}
+
+@media (max-width: 1299px) {
+    .showcase-url {
+        display: none;
     }
 }
