@@ -59,9 +59,26 @@
         }
     });
 
-    /* Click on the dimmed backdrop (outside the panel) closes it. */
+    /* Click on the dimmed backdrop (outside the panel) closes it.
+       A link to a section of this same page (about.html#ios while
+       on about.html) closes the popup first, then jumps there. */
     dialog.addEventListener("click", event => {
-        if (event.target === dialog) close();
+        if (event.target === dialog) {
+            close();
+            return;
+        }
+        const link = event.target.closest("a[href*='#']");
+        if (!link) return;
+        const url = new URL(link.href, location.href);
+        if (url.pathname !== location.pathname || !url.hash) return;
+        event.preventDefault();
+        event.stopPropagation();
+        dialog.addEventListener("close", () => {
+            const target = document.getElementById(url.hash.slice(1));
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState(null, "", url.hash);
+        }, { once: true });
+        close();
     });
 
     /* Esc: run the same exit animation instead of closing at once. */

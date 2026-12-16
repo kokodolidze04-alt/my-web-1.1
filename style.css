@@ -10367,3 +10367,237 @@ html[data-theme="light"] .app-modal-cta {
 .ios-pricing-card .ios-plan-more:focus-visible {
     gap: 10px;
 }
+
+
+/* =========================================================
+   41. POPUP: APPS I'VE BUILT (myweb 4.21)
+========================================================= */
+
+.app-modal-work {
+    margin-top: 34px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.app-modal-work-head {
+    margin-bottom: 22px;
+}
+
+.app-modal-work-head h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.app-modal-work-head p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.app-work-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(var(--ink), 0.025);
+}
+
+.app-work-item + .app-work-item {
+    margin-top: 16px;
+}
+
+.app-work-chiplab .app-work-shots {
+    order: 2;
+}
+
+.app-work-shots {
+    position: relative;
+    padding: 6px 0 22px;
+}
+
+.app-work-shot {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: #1c1c1e;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.app-work-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.app-work-papers .app-work-shot-main {
+    width: 86%;
+}
+
+.app-work-shot-float {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.app-work-chiplab .app-work-shots {
+    padding-bottom: 6px;
+}
+
+.app-work-item:hover .app-work-shot-main {
+    transform: translateY(-4px);
+}
+
+.app-work-item:hover .app-work-shot-float {
+    transform: translate(4px, -2px);
+}
+
+.app-work-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.app-work-top h4 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.app-work-papers .app-work-top h4 {
+    font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+    font-size: 32px;
+}
+
+.app-work-top h4 span {
+    color: #38bdf8;
+}
+
+.app-work-tag {
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 100px;
+    background: rgba(56, 189, 248, 0.06);
+    color: #8fdcff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.app-work-lead {
+    margin: 0 0 16px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.app-work-facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.app-work-facts > div {
+    padding-left: 12px;
+    border-left: 2px solid rgba(56, 189, 248, 0.35);
+}
+
+.app-work-facts dt {
+    margin-bottom: 2px;
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.app-work-facts dd {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.app-work-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap 0.25s ease;
+}
+
+.app-work-more svg {
+    width: 16px;
+    height: 16px;
+}
+
+.app-work-more:hover,
+.app-work-more:focus-visible {
+    gap: 12px;
+}
+
+@media (max-width: 760px) {
+    .app-modal-work {
+        margin-top: 26px;
+        padding-top: 24px;
+    }
+
+    .app-work-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .app-work-chiplab .app-work-shots {
+        order: 0;
+    }
+
+    .app-work-papers .app-work-top h4 {
+        font-size: 28px;
+    }
+}
+
+html[data-theme="light"] .app-work-tag,
+html[data-theme="light"] .app-work-facts dt {
+    color: #0b6a8a;
+}
+
+html[data-theme="light"] .app-work-tag {
+    border-color: rgba(11, 106, 138, 0.25);
+    background: rgba(11, 106, 138, 0.06);
+}
+
+html[data-theme="light"] .app-work-top h4 span {
+    color: #0b6a8a;
+}
+
+html[data-theme="light"] .app-work-facts > div {
+    border-left-color: rgba(11, 106, 138, 0.3);
+}
+
+html[data-theme="light"] .app-work-shot {
+    box-shadow: 0 16px 40px rgba(15, 18, 24, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-work-shot {
+        transition: none;
+    }
+}
