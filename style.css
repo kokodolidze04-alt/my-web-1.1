@@ -9018,12 +9018,11 @@ html[data-theme="light"] .about-introduction .home-section-heading .section-kick
 
 
 /* =========================================================
-   36. PAGE TRANSITIONS (myweb 4.14) — "card stack"
-   The page you leave sinks back and dims; the next page
-   slides up over it like a card. The nav bar stays still.
-   Only transform and opacity animate, so the GPU does it.
-   Fallback for browsers without cross-document View
-   Transitions: html.page-leaving (motion.js).
+   36. PAGE TRANSITIONS (myweb 4.15) — circular burst
+   The next page opens in a circle from the clicked link,
+   like the theme switch, with a glowing blue ring on its
+   edge. Driven by page-transition.js; the old page stays
+   still underneath, the nav bar stays put.
 ========================================================= */
 
 .navbar {
@@ -9035,36 +9034,6 @@ html.theme-switching .navbar {
     view-transition-name: none;
 }
 
-html:not(.theme-switching)::view-transition {
-    background: #000;
-}
-
-html[data-theme="light"]:not(.theme-switching)::view-transition {
-    background: #c9ced6;
-}
-
-html:not(.theme-switching)::view-transition-group(root) {
-    animation-duration: 0.8s;
-}
-
-html:not(.theme-switching)::view-transition-old(root) {
-    animation: pageSink 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
-    transform-origin: 50% 0;
-}
-
-html:not(.theme-switching)::view-transition-new(root) {
-    animation: pageRise 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
-    box-shadow:
-        0 -1px 0 rgba(0,240,255,0.45),
-        0 -40px 90px rgba(0,0,0,0.55);
-}
-
-html[data-theme="light"]:not(.theme-switching)::view-transition-new(root) {
-    box-shadow:
-        0 -1px 0 rgba(7,113,127,0.4),
-        0 -30px 80px rgba(15,18,24,0.22);
-}
-
 ::view-transition-group(site-nav),
 ::view-transition-new(site-nav) {
     animation: none;
@@ -9074,45 +9043,64 @@ html[data-theme="light"]:not(.theme-switching)::view-transition-new(root) {
     display: none;
 }
 
-@keyframes pageSink {
-    to {
-        transform: translateY(-4%) scale(0.92);
-        opacity: 0.35;
-    }
+/* the ring: gradient edge + soft blue glow */
+.vt-ring {
+    position: fixed;
+    z-index: 2147483647;
+    width: 0;
+    height: 0;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: none;
+    view-transition-name: vt-ring;
+    box-shadow:
+        0 0 18px 2px rgba(56, 189, 248, 0.55),
+        inset 0 0 22px 2px rgba(56, 189, 248, 0.35);
 }
 
-@keyframes pageRise {
-    from {
-        transform: translateY(100%);
-    }
-    to {
-        transform: none;
-    }
+.vt-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2.5px;
+    background: conic-gradient(from 210deg, #38bdf8, #60a5fa, #818cf8, #a78bfa, #22d3ee, #38bdf8);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
 }
 
-/* arriving with the card slide: the page is already moving,
-   so the hero does not play its own entrance on top of it */
+html[data-theme="light"] .vt-ring {
+    box-shadow:
+        0 0 16px 2px rgba(14, 165, 233, 0.45),
+        inset 0 0 18px 2px rgba(99, 102, 241, 0.22);
+}
+
+::view-transition-group(vt-ring),
+::view-transition-old(vt-ring),
+::view-transition-new(vt-ring) {
+    animation: none;
+}
+
+/* arriving with the burst: the hero does not play its own
+   entrance on top of it */
 html.vt-arrival :is(.home-hero-content, .hero-text, .contact-page-header, .consult-intro, .about-hero-content) > *,
 html.vt-arrival .hero-orbit {
     animation: none;
 }
 
-/* fallback: sink the page, the next one slides in */
+/* fallback for browsers without cross-document View Transitions */
 html.page-leaving main,
 html.page-leaving footer {
-    transform: translateY(-2%) scale(0.96);
     opacity: 0;
-    transition:
-        transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
-        opacity 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: opacity 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    html:not(.theme-switching)::view-transition-old(root),
-    html:not(.theme-switching)::view-transition-new(root) {
-        animation: none;
-    }
 
     html.page-leaving main,
     html.page-leaving footer {
