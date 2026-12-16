@@ -10913,3 +10913,23 @@ html[data-theme="light"] .about-cv-btn svg {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   45. POPUPS WITHOUT A SCROLLBAR LINE (myweb 4.26)
+   The panels still scroll (wheel, trackpad, touch, keys);
+   only the bar on the right edge is hidden.
+========================================================= */
+
+.app-modal-inner,
+.modal-content {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.app-modal-inner::-webkit-scrollbar,
+.modal-content::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
