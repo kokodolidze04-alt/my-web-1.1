@@ -435,26 +435,7 @@
        page out on link click, fade the next one in.
     ===================================================== */
 
-    const sweep = document.createElement("div");
-    sweep.className = "page-sweep";
-    sweep.setAttribute("aria-hidden", "true");
-    document.body.appendChild(sweep);
-
-    const cameFromSite = (() => {
-        try {
-            return document.referrer && new URL(document.referrer).origin === location.origin;
-        } catch {
-            return false;
-        }
-    })();
-
     const nativePageTransitions = "onpagereveal" in window && CSS.supports("view-transition-name: a");
-
-    if (cameFromSite && motionOK()) {
-        root.classList.add("page-arriving");
-        if (!nativePageTransitions) root.classList.add("page-entering");
-        window.setTimeout(() => root.classList.remove("page-arriving", "page-entering"), 1000);
-    }
 
     if (!nativePageTransitions && motionOK()) {
         document.addEventListener("click", event => {
@@ -471,7 +452,7 @@
 
             event.preventDefault();
             root.classList.add("page-leaving");
-            window.setTimeout(() => { location.href = url.href; }, 300);
+            window.setTimeout(() => { location.href = url.href; }, 180);
         });
 
         // back/forward cache: never come back to a faded page
@@ -489,32 +470,46 @@
     const showcase = document.querySelector(".hero-showcase");
 
     if (hero && showcase && finePointer.matches && motionOK()) {
-        let tx = 0, ty = 0, cx = 0, cy = 0, frame = null;
+        const win = showcase.querySelector(".showcase-window");
+        const code = showcase.querySelector(".showcase-code");
+        const cube = showcase.querySelector(".showcase-cube-card");
+        let tx = 0, ty = 0, cx = 0, cy = 0, frame = null, bounds = null;
 
-        const loop = () => {
-            cx += (tx - cx) * 0.08;
-            cy += (ty - cy) * 0.08;
-            showcase.style.setProperty("--px", cx.toFixed(4));
-            showcase.style.setProperty("--py", cy.toFixed(4));
-
-            if (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) {
-                frame = requestAnimationFrame(loop);
-            } else {
-                frame = null;
+        const render = () => {
+            if (win) {
+                win.style.transform =
+                    `perspective(1400px) rotateY(${(-9 + cx * 10).toFixed(2)}deg) rotateX(${(3 - cy * 8).toFixed(2)}deg) ` +
+                    `translate3d(${(cx * 14).toFixed(1)}px, ${(cy * 12).toFixed(1)}px, 0)`;
             }
+            if (code) code.style.transform = `translate3d(${(cx * 34).toFixed(1)}px, ${(cy * 26).toFixed(1)}px, 0)`;
+            if (cube) cube.style.transform = `translate3d(${(cx * 44).toFixed(1)}px, ${(cy * 34).toFixed(1)}px, 0)`;
         };
 
+        const loop = () => {
+            cx += (tx - cx) * 0.1;
+            cy += (ty - cy) * 0.1;
+            render();
+            frame = Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001
+                ? requestAnimationFrame(loop)
+                : null;
+        };
+
+        hero.addEventListener("pointerenter", () => { bounds = hero.getBoundingClientRect(); });
+
         hero.addEventListener("pointermove", event => {
-            const rect = hero.getBoundingClientRect();
-            tx = (event.clientX - rect.left) / rect.width - 0.5;
-            ty = (event.clientY - rect.top) / rect.height - 0.5;
+            if (!bounds) bounds = hero.getBoundingClientRect();
+            tx = (event.clientX - bounds.left) / bounds.width - 0.5;
+            ty = (event.clientY - bounds.top) / bounds.height - 0.5;
             if (!frame) frame = requestAnimationFrame(loop);
         });
 
         hero.addEventListener("pointerleave", () => {
             tx = 0;
             ty = 0;
+            bounds = null;
             if (!frame) frame = requestAnimationFrame(loop);
         });
+
+        window.addEventListener("scroll", () => { bounds = null; }, { passive: true });
     }
 })();

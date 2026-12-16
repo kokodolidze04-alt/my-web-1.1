@@ -8329,28 +8329,34 @@ html[lang="ka"] h3 {
 
 /* Browser window with the BusinessOS dashboard */
 
-.showcase-window {
+.showcase-float {
     position: absolute;
     top: 6%;
     left: 0;
     width: 88%;
-    min-height: 0;
     height: 66%;
+    animation: showcaseFloat 8s ease-in-out infinite;
+}
+
+@keyframes showcaseFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+.showcase-window {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
     border: 1px solid rgba(var(--ink),0.12);
     border-radius: 18px;
     box-shadow:
         0 40px 90px rgba(0,0,0,0.55),
         0 0 0 1px rgba(0,240,255,0.05),
         0 0 60px rgba(0,240,255,0.08);
-    transform:
-        perspective(1400px)
-        rotateY(calc(-9deg + var(--px, 0) * 10deg))
-        rotateX(calc(3deg - var(--py, 0) * 8deg));
-    translate:
-        calc(var(--px, 0) * 14px)
-        calc(var(--py, 0) * 12px + var(--float-y));
+    transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
     transition: border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
-    animation: showcaseWindowFloat 9s ease-in-out infinite;
 }
 
 .hero-showcase:hover .showcase-window {
@@ -8373,7 +8379,6 @@ html[lang="ka"] h3 {
 /* Floating code card */
 
 .showcase-code {
-    translate: calc(var(--px, 0) * 34px) calc(var(--py, 0) * 26px);
     position: absolute;
     top: 50%;
     right: -2%;
@@ -8418,7 +8423,6 @@ html[lang="ka"] h3 {
 /* Floating 3D cube card */
 
 .showcase-cube-card {
-    translate: calc(var(--px, 0) * 44px) calc(var(--py, 0) * 34px);
     position: absolute;
     left: 6%;
     bottom: 2%;
@@ -8873,19 +8877,16 @@ html[data-theme="light"] .card-spotlight {
 
 html.js-motion [data-reveal] {
     opacity: 0;
-    translate: 0 28px;
-    scale: 0.985;
+    translate: 0 24px;
     transition:
-        opacity var(--dur-slow) var(--ease-out),
-        translate var(--dur-slow) var(--ease-out),
-        scale var(--dur-slow) var(--ease-out);
+        opacity 0.8s var(--ease-out),
+        translate 0.8s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
 }
 
 html.js-motion [data-reveal].is-revealed {
     opacity: 1;
     translate: none;
-    scale: none;
 }
 
 
@@ -8894,13 +8895,11 @@ html.js-motion [data-reveal].is-revealed {
 @keyframes heroRise {
     from {
         opacity: 0;
-        translate: 0 26px;
-        filter: blur(6px);
+        translate: 0 22px;
     }
     to {
         opacity: 1;
         translate: none;
-        filter: none;
     }
 }
 
@@ -8939,10 +8938,12 @@ html.js-motion .hero-orbit {
 /* slow, continuous orbit rings */
 .orbit-ring-one {
     animation: orbitSpin 60s linear infinite;
+    will-change: rotate;
 }
 
 .orbit-ring-two {
     animation: orbitSpin 45s linear infinite reverse;
+    will-change: rotate;
 }
 
 @keyframes orbitSpin {
@@ -8951,18 +8952,7 @@ html.js-motion .hero-orbit {
 }
 
 
-/* ---------- Hero showcase: idle float for the window ---------- */
-
-@property --float-y {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-@keyframes showcaseWindowFloat {
-    0%, 100% { --float-y: 0px; }
-    50%      { --float-y: -10px; }
-}
+/* hero showcase float: see .showcase-float (section 34) */
 
 
 /* ---------- Scroll progress ---------- */
@@ -8997,7 +8987,7 @@ html.js-motion .hero-orbit {
     html.js-motion .hero-orbit,
     .orbit-ring-one,
     .orbit-ring-two,
-    .showcase-window,
+    .showcase-float,
     .btn-ripple {
         animation: none !important;
         transition: none !important;
@@ -9028,41 +9018,34 @@ html[data-theme="light"] .about-introduction .home-section-heading .section-kick
 
 
 /* =========================================================
-   36. PAGE TRANSITIONS (myweb 4.12)
-   Cross-document View Transitions: the nav bar stays put,
-   the old page lifts away and the new one rises in behind
-   an accent sweep line. Browsers without support get the
-   JS fallback in motion.js (html.page-leaving / page-entering).
+   36. PAGE TRANSITIONS (myweb 4.13)
+   Deliberately light: only opacity and transform, which the
+   GPU animates without repainting. The nav bar stays still;
+   the old page fades out quickly, the new one fades in and
+   its hero runs its own staggered entrance.
+   Fallback for browsers without cross-document View
+   Transitions: html.page-leaving (motion.js).
 ========================================================= */
 
-/* the nav bar is its own layer, so it stays still between pages */
 .navbar {
     view-transition-name: site-nav;
 }
 
-.scroll-progress {
-    view-transition-name: scroll-progress;
-}
-
-/* the theme switch must capture the whole page as one picture */
-html.theme-switching .navbar,
-html.theme-switching .scroll-progress {
+/* the theme switch captures the whole page as one picture */
+html.theme-switching .navbar {
     view-transition-name: none;
 }
 
-html:not(.theme-switching)::view-transition-group(root) {
-    animation-duration: 0.7s;
-}
-
 html:not(.theme-switching)::view-transition-old(root) {
-    animation: pageOut 0.38s cubic-bezier(0.7, 0, 0.84, 0) both;
+    animation: pageOut 0.18s cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 html:not(.theme-switching)::view-transition-new(root) {
-    animation: pageIn 0.75s var(--ease-out) 0.12s both;
+    animation: pageIn 0.42s cubic-bezier(0, 0, 0.2, 1) 0.06s both;
 }
 
-::view-transition-group(site-nav) {
+::view-transition-group(site-nav),
+::view-transition-new(site-nav) {
     animation: none;
 }
 
@@ -9070,88 +9053,22 @@ html:not(.theme-switching)::view-transition-new(root) {
     display: none;
 }
 
-::view-transition-new(site-nav) {
-    animation: none;
-}
-
-::view-transition-old(scroll-progress),
-::view-transition-new(scroll-progress) {
-    animation: none;
-}
-
 @keyframes pageOut {
-    to {
-        opacity: 0;
-        transform: translateY(-28px) scale(0.985);
-        filter: blur(6px);
-    }
+    to { opacity: 0; }
 }
 
 @keyframes pageIn {
     from {
         opacity: 0;
-        transform: translateY(36px);
-        clip-path: inset(6% 0 0 0 round 24px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-        clip-path: inset(0 0 0 0 round 0);
+        transform: translateY(10px);
     }
 }
 
-/* accent line that sweeps across under the nav while a page loads */
-.page-sweep {
-    position: fixed;
-    top: var(--nav-height);
-    left: 0;
-    z-index: 1101;
-    width: 100%;
-    height: 2px;
-    pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--accent), #7b61ff, transparent);
-    transform: translateX(-100%);
-    opacity: 0;
-}
-
-html.page-arriving .page-sweep {
-    animation: pageSweep 0.9s var(--ease-out) both;
-}
-
-@keyframes pageSweep {
-    0%   { transform: translateX(-100%); opacity: 1; }
-    70%  { opacity: 1; }
-    100% { transform: translateX(100%); opacity: 0; }
-}
-
-
-/* ---------- Fallback (no cross-document View Transitions) ---------- */
-
+/* fallback */
 html.page-leaving main,
 html.page-leaving footer {
     opacity: 0;
-    translate: 0 -24px;
-    filter: blur(6px);
-    transition:
-        opacity 0.32s cubic-bezier(0.7, 0, 0.84, 0),
-        translate 0.32s cubic-bezier(0.7, 0, 0.84, 0),
-        filter 0.32s cubic-bezier(0.7, 0, 0.84, 0);
-}
-
-html.page-entering main,
-html.page-entering footer {
-    animation: pageInFallback 0.75s var(--ease-out) both;
-}
-
-@keyframes pageInFallback {
-    from {
-        opacity: 0;
-        translate: 0 36px;
-    }
-    to {
-        opacity: 1;
-        translate: none;
-    }
+    transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -9162,14 +9079,7 @@ html.page-entering footer {
     }
 
     html.page-leaving main,
-    html.page-leaving footer,
-    html.page-entering main,
-    html.page-entering footer,
-    html.page-arriving .page-sweep {
-        animation: none;
+    html.page-leaving footer {
         transition: none;
-        opacity: 1;
-        translate: none;
-        filter: none;
     }
 }

@@ -2740,13 +2740,13 @@ const translations = {
             "GET IN TOUCH",
 
         cont_talk_title:
-            "Let's talk<br><span>about your project</span>",
+            "Let's talk.<br><span>The consultation is free.</span>",
 
         cont_create_title:
             "Let's create<br><span>something.</span>",
 
         cont_talk_desc:
-            "Whether you have a specific project in mind or just want to explore options, I'm here to help you build something great.",
+            "Tell me about your idea and goals. Together we'll work out the best way to build it, with no obligation.",
 
         cont_email_label:
             "EMAIL",
@@ -3897,13 +3897,13 @@ project_appointly_preview:
             "დამიკავშირდი",
 
         cont_talk_title:
-            "მოდით, ვისაუბროთ<br><span>შენს პროექტზე</span>",
+            "მოდი, ვისაუბროთ.<br><span>კონსულტაცია უფასოა.</span>",
 
         cont_create_title:
             "შევქმნათ<br><span>რაღაც ახალი.</span>",
 
         cont_talk_desc:
-            "მომიყევი შენი პროექტის, მიზნებისა და იმ საკითხების შესახებ, რომლებშიც დახმარება გჭირდება.",
+            "მომიყევი შენი იდეისა და მიზნების შესახებ. ერთად გავარკვევთ, როგორ აჯობებს მისი გაკეთება — არანაირი ვალდებულების გარეშე.",
 
         cont_email_label:
             "ელფოსტა",
