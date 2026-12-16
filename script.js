@@ -2201,6 +2201,67 @@ const translations = {
         web_panel_quote: "Custom quote",
         web_panel_custom_meta: "Built to your needs",
         web_panel_foot: "Every package: responsive design, clean code and a free consultation first.",
+        home_ios_kicker: "iOS &amp; macOS DEVELOPMENT",
+        home_ios_title: "Apps for iPhone, iPad and Mac.",
+        home_ios_desc: "Native apps built with Swift and SwiftUI. Fast, clean and designed the way Apple users expect.",
+        home_ios_point_one: "Native iOS and macOS apps in Swift and SwiftUI",
+        home_ios_point_two: "Interface design that follows Apple’s guidelines",
+        home_ios_point_three: "iPhone, iPad and Mac from one shared codebase",
+        home_ios_point_four: "iCloud sync, notifications and widgets",
+        home_ios_point_five: "TestFlight testing and App Store publishing",
+        home_ios_point_six: "Updates and support after launch",
+        home_ios_more: "Learn more",
+        need_app_btn: "Need an app?",
+        about_ios_kicker: "iOS &amp; macOS APPS",
+        about_ios_title: "Software made for Apple devices.",
+        about_ios_desc: "Native applications I design and build myself, from the first sketch to the last pixel.",
+        about_ios_status: "macOS · v0.1 · IN DEVELOPMENT",
+        about_papers_desc: "A focused writing app for books and long documents. You write on real pages, see exactly how the printed book will look, and export it when it is ready.",
+        about_papers_f1: "Real A4, A5, Letter and custom pages with live pagination",
+        about_papers_f2: "Title, chapter, heading and body styles in one click",
+        about_papers_f3: "Lists, checklists, tables, page breaks and page numbers",
+        about_papers_f4: "Comments, search, tags and iCloud Drive",
+        about_papers_f5: "PDF and Word export, Pages import",
+        about_papers_f6: "App icon modeled in Blender",
+        about_papers_shot: "Papers: editor with a demo chapter",
+        about_papers_shot2: "Papers: choosing the page size for a new book",
+        about_chiplab_desc: "A 3D design tool for stacked chips (3D-IC). Plan each layer, place cores, caches, memory and through-silicon vias, and see area and power estimates update as you work.",
+        about_chiplab_f1: "GPU-rendered 3D view with Exploded and Real stack modes",
+        about_chiplab_f2: "Layers, blocks, TSVs, power and area estimates",
+        about_chiplab_f3: "Blender-style panels, shortcuts and navigation",
+        about_chiplab_f4: "Measuring, dimensions, undo / redo, project files",
+        about_chiplab_f5: "Fully translated into Georgian",
+        about_chiplab_shot: "ChipLab: a two-tier chip stack in 3D",
+        about_ios_cta_title: "Have an idea for an app?",
+        about_ios_cta_desc: "Tell me about it. We'll work out what it needs, how long it takes and what it costs.",
+        app_modal_kicker: "iOS &amp; macOS APPS",
+        app_modal_title: "Need an app?",
+        app_modal_desc: "I build native apps for iPhone, iPad and Mac, from the idea to the App Store. Here is what that includes and how we would work together.",
+        app_modal_inc_title: "What's included",
+        app_modal_inc_1_t: "Design",
+        app_modal_inc_1_d: "Screens, flows and a clickable prototype before any code is written.",
+        app_modal_inc_2_t: "Native development",
+        app_modal_inc_2_d: "Swift and SwiftUI: fast, smooth and right at home on Apple devices.",
+        app_modal_inc_3_t: "Features you need",
+        app_modal_inc_3_d: "Accounts, payments, iCloud sync, notifications, widgets, offline mode.",
+        app_modal_inc_4_t: "App Store launch",
+        app_modal_inc_4_d: "TestFlight beta, screenshots, store listing and review submission.",
+        app_modal_inc_5_t: "Support",
+        app_modal_inc_5_d: "Fixes, updates for new iOS versions and new features after launch.",
+        app_modal_proc_title: "How we work",
+        app_modal_step_1_t: "Free consultation",
+        app_modal_step_1_d: "We talk about the idea, the users and the goal.",
+        app_modal_step_2_t: "Plan and design",
+        app_modal_step_2_d: "Feature list, timeline, price and the first screens.",
+        app_modal_step_3_t: "Build and test",
+        app_modal_step_3_d: "You get test builds on your own iPhone along the way.",
+        app_modal_step_4_t: "Launch",
+        app_modal_step_4_d: "We publish to the App Store and keep improving it.",
+        app_modal_cta_title: "The price depends on the app.",
+        app_modal_cta_desc: "Let's start with a free consultation. No obligation, just a clear plan.",
+        app_modal_cta_consult: "Book a free consultation",
+        app_modal_cta_contact: "Contact me",
+        app_modal_close: "Close",
         cont_form_sending: "Sending…",
         cont_form_success: "Thanks! Your message has been sent. I'll reply to the email you entered.",
         cont_form_error: "The message could not be sent. Your email app will open instead.",
@@ -2255,7 +2316,7 @@ const translations = {
             "WHAT I DO",
 
         home_services_title:
-            "Two disciplines. One creative studio.",
+            "Three disciplines. One creative studio.",
 
         home_services_desc:
             "From the interface your customers use to the visuals they remember.",
@@ -3354,6 +3415,67 @@ project_appointly_preview:
         web_panel_quote: "ინდივიდუალურად",
         web_panel_custom_meta: "შენს საჭიროებებზე მორგებული",
         web_panel_foot: "ყველა პაკეტში: რესპონსიული დიზაინი, სუფთა კოდი და უფასო კონსულტაცია დასაწყისში.",
+        home_ios_kicker: "iOS და macOS დეველოპმენტი",
+        home_ios_title: "აპლიკაციები iPhone-ის, iPad-ისა და Mac-ისთვის.",
+        home_ios_desc: "ნატიური აპლიკაციები Swift-ითა და SwiftUI-ით — სწრაფი, სუფთა და ისეთი, როგორსაც Apple-ის მომხმარებლები ელიან.",
+        home_ios_point_one: "ნატიური iOS და macOS აპლიკაციები Swift-ით და SwiftUI-ით",
+        home_ios_point_two: "ინტერფეისის დიზაინი Apple-ის სტანდარტებით",
+        home_ios_point_three: "iPhone, iPad და Mac — ერთი საერთო კოდიდან",
+        home_ios_point_four: "iCloud სინქრონიზაცია, შეტყობინებები და ვიჯეტები",
+        home_ios_point_five: "TestFlight ტესტირება და App Store-ზე გამოქვეყნება",
+        home_ios_point_six: "განახლებები და მხარდაჭერა გაშვების შემდეგ",
+        home_ios_more: "გაიგე მეტი",
+        need_app_btn: "გჭირდება აპლიკაცია?",
+        about_ios_kicker: "iOS და macOS აპლიკაციები",
+        about_ios_title: "პროგრამები Apple-ის მოწყობილობებისთვის.",
+        about_ios_desc: "ნატიური აპლიკაციები, რომლებსაც თავად ვქმნი — პირველი ესკიზიდან ბოლო პიქსელამდე.",
+        about_ios_status: "macOS · v0.1 · დამუშავების პროცესში",
+        about_papers_desc: "წერის აპლიკაცია წიგნებისა და დიდი დოკუმენტებისთვის. წერ რეალურ გვერდებზე, ხედავ ზუსტად ისე, როგორც დაბეჭდილი წიგნი გამოჩნდება, და მზადყოფნისას ახდენ ექსპორტს.",
+        about_papers_f1: "რეალური A4, A5, Letter და საკუთარი ზომის გვერდები ცოცხალი დანომრვით",
+        about_papers_f2: "სათაური, თავი, ქვესათაური და ტექსტი — ერთი დაკლიკებით",
+        about_papers_f3: "სიები, ჩეკლისტები, ცხრილები, გვერდის გაწყვეტა და ნომრები",
+        about_papers_f4: "კომენტარები, ძიება, თეგები და iCloud Drive",
+        about_papers_f5: "ექსპორტი PDF-სა და Word-ში, Pages-ის ფაილების გახსნა",
+        about_papers_f6: "აპის აიქონი Blender-ში დამოდელებული",
+        about_papers_shot: "Papers: რედაქტორი სადემონსტრაციო თავით",
+        about_papers_shot2: "Papers: ახალი წიგნის გვერდის ზომის არჩევა",
+        about_chiplab_desc: "3D ხელსაწყო მრავალსართულიანი ჩიპების (3D-IC) დასაპროექტებლად. გეგმავ თითოეულ სართულს, ათავსებ ბირთვებს, ქეშს, მეხსიერებასა და TSV-ებს, და ფართობისა და სიმძლავრის შეფასებები მუშაობისას ახლდება.",
+        about_chiplab_f1: "GPU-ზე დარენდერებული 3D ხედი — გაშლილი და რეალური სტეკი",
+        about_chiplab_f2: "სართულები, ბლოკები, TSV, სიმძლავრისა და ფართობის შეფასება",
+        about_chiplab_f3: "Blender-ის სტილის პანელები, მალსახმობები და ნავიგაცია",
+        about_chiplab_f4: "გაზომვა, ზომები, undo / redo, პროექტის ფაილები",
+        about_chiplab_f5: "სრულად ქართულ ენაზე",
+        about_chiplab_shot: "ChipLab: ორსართულიანი ჩიპის სტეკი 3D-ში",
+        about_ios_cta_title: "აპლიკაციის იდეა გაქვს?",
+        about_ios_cta_desc: "მომიყევი. ერთად გავარკვევთ, რა სჭირდება, რამდენ ხანს გასტანს და რა ეღირება.",
+        app_modal_kicker: "iOS და macOS აპლიკაციები",
+        app_modal_title: "გჭირდება აპლიკაცია?",
+        app_modal_desc: "ვქმნი ნატიურ აპლიკაციებს iPhone-ის, iPad-ისა და Mac-ისთვის — იდეიდან App Store-მდე. აი, რას მოიცავს და როგორ ვიმუშავებთ ერთად.",
+        app_modal_inc_title: "რას მოიცავს",
+        app_modal_inc_1_t: "დიზაინი",
+        app_modal_inc_1_d: "ეკრანები, მომხმარებლის გზა და ინტერაქტიული პროტოტიპი — კოდის დაწერამდე.",
+        app_modal_inc_2_t: "ნატიური დეველოპმენტი",
+        app_modal_inc_2_d: "Swift და SwiftUI: სწრაფი, გლუვი და Apple-ის მოწყობილობებზე ბუნებრივი.",
+        app_modal_inc_3_t: "საჭირო ფუნქციები",
+        app_modal_inc_3_d: "ანგარიშები, გადახდები, iCloud სინქრონიზაცია, შეტყობინებები, ვიჯეტები, ოფლაინ რეჟიმი.",
+        app_modal_inc_4_t: "App Store-ზე გაშვება",
+        app_modal_inc_4_d: "TestFlight ბეტა, სქრინშოტები, მაღაზიის გვერდი და განხილვაზე გაგზავნა.",
+        app_modal_inc_5_t: "მხარდაჭერა",
+        app_modal_inc_5_d: "შესწორებები, განახლებები ახალი iOS-ისთვის და ახალი ფუნქციები გაშვების შემდეგ.",
+        app_modal_proc_title: "როგორ ვმუშაობთ",
+        app_modal_step_1_t: "უფასო კონსულტაცია",
+        app_modal_step_1_d: "ვსაუბრობთ იდეაზე, მომხმარებლებსა და მიზანზე.",
+        app_modal_step_2_t: "გეგმა და დიზაინი",
+        app_modal_step_2_d: "ფუნქციების სია, ვადები, ფასი და პირველი ეკრანები.",
+        app_modal_step_3_t: "შექმნა და ტესტირება",
+        app_modal_step_3_d: "პროცესში სატესტო ვერსიებს საკუთარ iPhone-ზე იღებ.",
+        app_modal_step_4_t: "გაშვება",
+        app_modal_step_4_d: "ვაქვეყნებთ App Store-ზე და ვაგრძელებთ გაუმჯობესებას.",
+        app_modal_cta_title: "ფასი აპლიკაციაზეა დამოკიდებული.",
+        app_modal_cta_desc: "დავიწყოთ უფასო კონსულტაციით — ყოველგვარი ვალდებულების გარეშე, უბრალოდ მკაფიო გეგმა.",
+        app_modal_cta_consult: "უფასო კონსულტაციის დაჯავშნა",
+        app_modal_cta_contact: "დამიკავშირდი",
+        app_modal_close: "დახურვა",
         cont_form_sending: "იგზავნება…",
         cont_form_success: "მადლობა! შეტყობინება გაიგზავნა. პასუხს მითითებულ ელფოსტაზე მიიღებ.",
         cont_form_error: "შეტყობინება ვერ გაიგზავნა. სანაცვლოდ ელფოსტის აპი გაიხსნება.",
@@ -3408,7 +3530,7 @@ project_appointly_preview:
             "რას ვაკეთებ",
 
         home_services_title:
-            "ორი მიმართულება და ერთი კრეატიული სტუდია.",
+            "სამი მიმართულება და ერთი კრეატიული სტუდია.",
 
         home_services_desc:
             "ინტერფეისიდან, რომელსაც შენი მომხმარებლები იყენებენ, ვიზუალებამდე, რომლებიც მათ დაამახსოვრდებათ.",
@@ -4438,6 +4560,24 @@ function updateLanguage(lang) {
         lang === "ka"
             ? "ka"
             : "en";
+
+    document
+        .querySelectorAll("[data-i18n-alt]")
+        .forEach(element => {
+            const altKey = element.getAttribute("data-i18n-alt");
+            if (Object.prototype.hasOwnProperty.call(dictionary, altKey)) {
+                element.alt = dictionary[altKey];
+            }
+        });
+
+    document
+        .querySelectorAll("[data-i18n-aria]")
+        .forEach(element => {
+            const ariaKey = element.getAttribute("data-i18n-aria");
+            if (Object.prototype.hasOwnProperty.call(dictionary, ariaKey)) {
+                element.setAttribute("aria-label", dictionary[ariaKey]);
+            }
+        });
 
     document
         .querySelectorAll("[data-i18n]")

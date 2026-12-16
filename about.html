@@ -23,6 +23,7 @@
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="script.js" defer></script>
     <script src="motion.js" defer></script>
+    <script src="app-modal.js" defer></script>
 </head>
 
 <body class="about-page">
@@ -541,6 +542,115 @@
     </div>
 </section>
 
+<!-- iOS & macOS APPS -->
+<section class="home-section about-ios" id="ios">
+    <div class="home-section-heading">
+        <span class="section-kicker" data-i18n="about_ios_kicker">iOS &amp; macOS APPS</span>
+
+        <h2 data-i18n="about_ios_title">Software made for Apple devices.</h2>
+
+        <p data-i18n="about_ios_desc">
+            Native applications I design and build myself, from the first
+            sketch to the last pixel.
+        </p>
+    </div>
+
+    <div class="ios-project-list">
+
+        <!-- PAPERS -->
+        <article class="about-project-card ios-project-card ios-project-papers">
+            <div class="ios-project-visual">
+                <figure class="mac-window mac-window-main">
+                    <img src="photos/papers-editor.jpg" width="1400" height="1037" loading="lazy" decoding="async"
+                         alt="Papers: editor with a demo chapter" data-i18n-alt="about_papers_shot">
+                </figure>
+                <figure class="mac-window mac-window-float">
+                    <img src="photos/papers-start.jpg" width="1200" height="512" loading="lazy" decoding="async"
+                         alt="Papers: choosing the page size for a new book" data-i18n-alt="about_papers_shot2">
+                </figure>
+            </div>
+
+            <div class="about-project-main ios-project-main">
+                <div class="project-card-meta">
+                    <span class="project-card-number">04</span>
+                    <span class="ios-status" data-i18n="about_ios_status">macOS · v0.1 · IN DEVELOPMENT</span>
+                </div>
+
+                <h3 class="ios-project-title">Papers<span>.</span></h3>
+
+                <p data-i18n="about_papers_desc">
+                    A focused writing app for books and long documents.
+                </p>
+
+                <ul class="ios-feature-list">
+                    <li data-i18n="about_papers_f1">Real A4, A5, Letter and custom pages with live pagination</li>
+                    <li data-i18n="about_papers_f2">Title, chapter, heading and body styles in one click</li>
+                    <li data-i18n="about_papers_f3">Lists, checklists, tables, page breaks and page numbers</li>
+                    <li data-i18n="about_papers_f4">Comments, search, tags and iCloud Drive</li>
+                    <li data-i18n="about_papers_f5">PDF and Word export, Pages import</li>
+                    <li data-i18n="about_papers_f6">App icon modeled in Blender</li>
+                </ul>
+
+                <div class="project-tech-stack">
+                    <span>Swift</span>
+                    <span>SwiftUI</span>
+                    <span>AppKit</span>
+                    <span>iCloud</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- CHIPLAB -->
+        <article class="about-project-card ios-project-card ios-project-chiplab">
+            <div class="ios-project-visual">
+                <figure class="mac-window mac-window-main">
+                    <img src="photos/chiplab-3d.jpg" width="1600" height="932" loading="lazy" decoding="async"
+                         alt="ChipLab: a two-tier chip stack in 3D" data-i18n-alt="about_chiplab_shot">
+                </figure>
+            </div>
+
+            <div class="about-project-main ios-project-main">
+                <div class="project-card-meta">
+                    <span class="project-card-number">05</span>
+                    <span class="ios-status" data-i18n="about_ios_status">macOS · v0.1 · IN DEVELOPMENT</span>
+                </div>
+
+                <h3 class="ios-project-title">ChipLab</h3>
+
+                <p data-i18n="about_chiplab_desc">
+                    A 3D design tool for stacked chips (3D-IC).
+                </p>
+
+                <ul class="ios-feature-list">
+                    <li data-i18n="about_chiplab_f1">GPU-rendered 3D view with Exploded and Real stack modes</li>
+                    <li data-i18n="about_chiplab_f2">Layers, blocks, TSVs, power and area estimates</li>
+                    <li data-i18n="about_chiplab_f3">Blender-style panels, shortcuts and navigation</li>
+                    <li data-i18n="about_chiplab_f4">Measuring, dimensions, undo / redo, project files</li>
+                    <li data-i18n="about_chiplab_f5">Fully translated into Georgian</li>
+                </ul>
+
+                <div class="project-tech-stack">
+                    <span>C++20</span>
+                    <span>Vulkan</span>
+                    <span>Metal</span>
+                    <span>Dear ImGui</span>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="ios-cta">
+        <div>
+            <h3 data-i18n="about_ios_cta_title">Have an idea for an app?</h3>
+            <p data-i18n="about_ios_cta_desc">Tell me about it. We'll work out what it needs, how long it takes and what it costs.</p>
+        </div>
+        <button class="primary-btn need-app-btn" type="button" data-app-modal-open>
+            <i data-lucide="smartphone" aria-hidden="true"></i>
+            <span data-i18n="need_app_btn">Need an app?</span>
+        </button>
+    </div>
+</section>
+
 <!-- EXPERIENCE -->
 <section class="home-section about-experience">
     <div class="home-section-heading">
@@ -625,6 +735,60 @@
 </section>
 
 </main>
+
+<!-- =====================================================
+     "NEED AN APP?" POPUP (myweb 4.18)
+===================================================== -->
+<dialog class="app-modal" id="app-modal" aria-labelledby="app-modal-title">
+    <div class="app-modal-inner">
+        <button class="app-modal-close" type="button" autofocus data-app-modal-close
+                aria-label="Close" data-i18n-aria="app_modal_close">
+            <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+
+        <header class="app-modal-head">
+            <span class="app-modal-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+            <span class="section-kicker" data-i18n="app_modal_kicker">iOS &amp; macOS APPS</span>
+            <h2 id="app-modal-title" data-i18n="app_modal_title">Need an app?</h2>
+            <p data-i18n="app_modal_desc">I build native apps for iPhone, iPad and Mac, from the idea to the App Store. Here is what that includes and how we would work together.</p>
+        </header>
+
+        <div class="app-modal-grid">
+            <section class="app-modal-section">
+                <h3 data-i18n="app_modal_inc_title">What's included</h3>
+                <ul class="app-modal-list">
+                    <li><i data-lucide="pen-tool" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_1_t">Design</strong><span data-i18n="app_modal_inc_1_d">Screens, flows and a clickable prototype before any code is written.</span></div></li>
+                    <li><i data-lucide="code-xml" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_2_t">Native development</strong><span data-i18n="app_modal_inc_2_d">Swift and SwiftUI: fast, smooth and right at home on Apple devices.</span></div></li>
+                    <li><i data-lucide="layers" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_3_t">Features you need</strong><span data-i18n="app_modal_inc_3_d">Accounts, payments, iCloud sync, notifications, widgets, offline mode.</span></div></li>
+                    <li><i data-lucide="rocket" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_4_t">App Store launch</strong><span data-i18n="app_modal_inc_4_d">TestFlight beta, screenshots, store listing and review submission.</span></div></li>
+                    <li><i data-lucide="life-buoy" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_5_t">Support</strong><span data-i18n="app_modal_inc_5_d">Fixes, updates for new iOS versions and new features after launch.</span></div></li>
+                </ul>
+            </section>
+
+            <section class="app-modal-section">
+                <h3 data-i18n="app_modal_proc_title">How we work</h3>
+                <ol class="app-modal-steps">
+                    <li><span class="app-step-num">01</span><div><strong data-i18n="app_modal_step_1_t">Free consultation</strong><span data-i18n="app_modal_step_1_d">We talk about the idea, the users and the goal.</span></div></li>
+                    <li><span class="app-step-num">02</span><div><strong data-i18n="app_modal_step_2_t">Plan and design</strong><span data-i18n="app_modal_step_2_d">Feature list, timeline, price and the first screens.</span></div></li>
+                    <li><span class="app-step-num">03</span><div><strong data-i18n="app_modal_step_3_t">Build and test</strong><span data-i18n="app_modal_step_3_d">You get test builds on your own iPhone along the way.</span></div></li>
+                    <li><span class="app-step-num">04</span><div><strong data-i18n="app_modal_step_4_t">Launch</strong><span data-i18n="app_modal_step_4_d">We publish to the App Store and keep improving it.</span></div></li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="app-modal-cta">
+            <div>
+                <h4 data-i18n="app_modal_cta_title">The price depends on the app.</h4>
+                <p data-i18n="app_modal_cta_desc">Let's start with a free consultation. No obligation, just a clear plan.</p>
+            </div>
+            <div class="app-modal-cta-actions">
+                <a class="primary-btn" href="consult.html" data-i18n="app_modal_cta_consult">Book a free consultation</a>
+                <a class="secondary-btn" href="cont.html" data-i18n="app_modal_cta_contact">Contact me</a>
+            </div>
+        </div>
+    </div>
+</dialog>
+
 
 <!-- FOOTER -->
 <footer class="glass-footer">
