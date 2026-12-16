@@ -222,6 +222,11 @@
                 <span class="plan-row-meta" data-i18n="web_panel_custom_meta">Built to your needs</span>
                 <strong data-i18n="web_panel_quote">Custom quote</strong>
             </a></li>
+            <li><a href="#plan-ios">
+                <span class="plan-row-name" data-i18n="plan_ios_title">📱 iOS &amp; macOS App</span>
+                <span class="plan-row-meta" data-i18n="plan_ios_sub">iPhone, iPad and Mac</span>
+                <strong data-i18n="web_panel_quote">Custom quote</strong>
+            </a></li>
         </ul>
 
         <p class="web-hero-panel-foot">
@@ -485,80 +490,58 @@
             </div>
         </article>
 
-    </div>
 
-</section>
-
-
-<!-- =====================================================
-     iOS & macOS APPS
-===================================================== -->
-<section class="home-section web-ios" id="ios" aria-labelledby="web-ios-title">
-    <div class="home-section-heading">
-        <span class="section-kicker" data-i18n="web_ios_kicker">BEYOND THE WEB</span>
-        <h2 id="web-ios-title" data-i18n="web_ios_title">Need an app, not a website?</h2>
-        <p data-i18n="web_ios_desc">Besides websites, I build native apps for iPhone, iPad and Mac.</p>
-    </div>
-
-    <div class="home-service-grid">
-        <article class="home-service-card home-service-ios service-feature-card">
-            <div class="service-feature-visual service-ios-visual" aria-hidden="true">
-                <div class="ios-visual-mac">
-                    <div class="ios-visual-mac-top"><span></span><span></span><span></span></div>
-                    <div class="ios-visual-mac-body">
-                        <i class="ios-visual-side"></i>
-                        <i class="ios-visual-page"></i>
-                    </div>
+        <!-- iOS & macOS APP -->
+        <article class="pricing-card ios-pricing-card" id="plan-ios">
+            <div class="card-header toggle-header">
+                <div>
+                    <span class="service-number" style="display:block;margin-bottom:8px;">06</span>
+                    <h3 data-i18n="plan_ios_title">📱 iOS &amp; macOS App</h3>
+                    <p data-i18n="plan_ios_sub">iPhone, iPad and Mac</p>
                 </div>
-                <div class="ios-visual-phone">
-                    <span class="ios-visual-island"></span>
-                    <div class="ios-visual-apps">
-                        <i></i><i></i><i></i><i></i>
-                        <i></i><i></i><i></i><i></i>
-                    </div>
-                    <span class="ios-visual-home"></span>
-                </div>
-                <span class="service-visual-caption">SWIFT · SWIFTUI · APP STORE</span>
+                <i data-lucide="chevron-down" class="toggle-icon" aria-hidden="true"></i>
             </div>
 
-            <div class="service-feature-body">
-                <div class="service-card-topline">
-                    <span class="service-number">06</span>
+            <div class="card-body">
+                <div class="card-section">
+                    <h4 data-i18n="lbl_included">Included</h4>
+                    <ul>
+                        <li data-i18n="plan_ios_f1">Native App in Swift &amp; SwiftUI</li>
+                        <li data-i18n="plan_ios_f2">Apple-Style UI/UX Design</li>
+                        <li data-i18n="plan_ios_f3">iCloud, Notifications &amp; Widgets</li>
+                        <li data-i18n="plan_ios_f4">TestFlight &amp; App Store Publishing</li>
+                        <li data-i18n="plan_ios_f5">Support After Launch</li>
+                    </ul>
+                </div>
+
+                <div class="card-section">
+                    <h4 data-i18n="lbl_perfect_for">Perfect For</h4>
+                    <ul>
+                        <li data-i18n="target_startups">Startups</li>
+                        <li data-i18n="plan_ios_t2">Businesses Going Mobile</li>
+                        <li data-i18n="plan_ios_t3">Productivity &amp; Utility Apps</li>
+                    </ul>
+                </div>
+
+                <div class="price">
+                    <span data-i18n="lbl_price_based_on">Price Based On</span>
+                    <strong data-i18n="val_project_scope">Project Scope</strong>
+                </div>
+
+                <button class="details-btn ios-plan-btn" type="button" data-app-modal-open>
                     <i data-lucide="smartphone" aria-hidden="true"></i>
-                </div>
+                    <span data-i18n="need_app_btn">Need an app?</span>
+                </button>
 
-                <span class="service-feature-kicker" data-i18n="home_ios_kicker">iOS &amp; macOS DEVELOPMENT</span>
-
-                <h3 data-i18n="home_ios_title">Apps for iPhone, iPad and Mac.</h3>
-
-                <p data-i18n="home_ios_desc">
-                    Native apps built with Swift and SwiftUI. Fast, clean and
-                    designed the way Apple users expect.
-                </p>
-
-                <ul class="ios-feature-list">
-                    <li data-i18n="home_ios_point_one">Native iOS and macOS apps in Swift and SwiftUI</li>
-                    <li data-i18n="home_ios_point_two">Interface design that follows Apple’s guidelines</li>
-                    <li data-i18n="home_ios_point_three">iPhone, iPad and Mac from one shared codebase</li>
-                    <li data-i18n="home_ios_point_four">iCloud sync, notifications and widgets</li>
-                    <li data-i18n="home_ios_point_five">TestFlight testing and App Store publishing</li>
-                    <li data-i18n="home_ios_point_six">Updates and support after launch</li>
-                </ul>
-
-                <div class="ios-card-actions">
-                    <a class="service-card-link ios-more-link" href="about.html#ios">
-                        <span data-i18n="home_ios_more">Learn more</span>
-                        <i data-lucide="arrow-right" aria-hidden="true"></i>
-                    </a>
-
-                    <button class="primary-btn need-app-btn" type="button" data-app-modal-open>
-                        <i data-lucide="smartphone" aria-hidden="true"></i>
-                        <span data-i18n="need_app_btn">Need an app?</span>
-                    </button>
-                </div>
+                <a class="ios-plan-more" href="about.html#ios">
+                    <span data-i18n="plan_ios_more">See my apps</span>
+                    <i data-lucide="arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
         </article>
+
     </div>
+
 </section>
 
 

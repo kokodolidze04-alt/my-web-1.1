@@ -9335,9 +9335,7 @@ html.page-leaving footer {
         grid-column: span 2;
     }
 
-    .pricing-section .pricing-grid > .pricing-card:nth-child(n+4) {
-        grid-column: span 3;
-    }
+    /* 6 cards since 4.20: two full rows of three, every card spans 2 */
 }
 
 @media (min-width: 701px) and (max-width: 1099px) {
@@ -10326,4 +10324,46 @@ html[data-theme="light"] .app-modal-cta {
     .mac-window {
         transition: none;
     }
+}
+
+
+/* =========================================================
+   40. iOS PRICING CARD (myweb 4.20)
+========================================================= */
+
+.ios-pricing-card .ios-plan-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ios-pricing-card .ios-plan-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.ios-pricing-card .ios-plan-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.25s ease, opacity 0.25s ease;
+}
+
+.ios-pricing-card .ios-plan-more svg {
+    width: 15px;
+    height: 15px;
+}
+
+.ios-pricing-card .ios-plan-more:hover,
+.ios-pricing-card .ios-plan-more:focus-visible {
+    gap: 10px;
 }
