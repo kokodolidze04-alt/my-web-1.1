@@ -9107,3 +9107,31 @@ html.page-leaving footer {
         transition: none;
     }
 }
+
+
+
+/* =========================================================
+   37. GEORGIAN HEADLINES (myweb 4.16)
+   Headlines in Georgian are set in Mtavruli (capitals, see
+   updateLanguage in script.js): one even letter height, so
+   lines can't run into each other. A bit more weight, a
+   touch of tracking and a calmer line height.
+========================================================= */
+
+:root:lang(ka) h1 {
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.12;
+}
+
+:root:lang(ka) main h2 {
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.2;
+}
+
+/* English headlines: open the tight negative tracking a little */
+:root:lang(en) h1 {
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}

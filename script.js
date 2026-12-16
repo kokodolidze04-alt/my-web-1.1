@@ -2740,7 +2740,7 @@ const translations = {
             "GET IN TOUCH",
 
         cont_talk_title:
-            "Let's talk.<br><span>The consultation is free.</span>",
+            "The consultation<br><span>is free.</span>",
 
         cont_create_title:
             "Let's create<br><span>something.</span>",
@@ -3897,7 +3897,7 @@ project_appointly_preview:
             "დამიკავშირდი",
 
         cont_talk_title:
-            "მოდი, ვისაუბროთ.<br><span>კონსულტაცია უფასოა.</span>",
+            "კონსულტაცია<br><span>უფასოა.</span>",
 
         cont_create_title:
             "შევქმნათ<br><span>რაღაც ახალი.</span>",
@@ -4453,6 +4453,40 @@ function updateLanguage(lang) {
             }
 
         });
+
+    // Georgian headlines are set in Mtavruli (Georgian capitals):
+    // even height, no tall ascenders/descenders colliding between
+    // lines. Browsers don't map Mkhedruli → Mtavruli in CSS, so the
+    // text itself is converted (U+10D0–10FA → U+1C90–1CBA).
+    if (lang === "ka") {
+
+        document
+            .querySelectorAll("h1, main h2")
+            .forEach(heading => {
+
+                const walker =
+                    document.createTreeWalker(
+                        heading,
+                        NodeFilter.SHOW_TEXT
+                    );
+
+                let node;
+
+                while ((node = walker.nextNode())) {
+
+                    node.nodeValue =
+                        node.nodeValue.replace(
+                            /[\u10D0-\u10FA]/g,
+                            ch => String.fromCharCode(
+                                ch.charCodeAt(0) + 0x0BC0
+                            )
+                        );
+
+                }
+
+            });
+
+    }
 
     document
         .querySelectorAll(
