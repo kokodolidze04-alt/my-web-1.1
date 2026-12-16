@@ -429,6 +429,59 @@
 
 
     /* =====================================================
+       PAGE TRANSITIONS
+       Chrome / Edge / Safari 18.2+: CSS cross-document View
+       Transitions (style.css section 36). Others: fade the
+       page out on link click, fade the next one in.
+    ===================================================== */
+
+    const sweep = document.createElement("div");
+    sweep.className = "page-sweep";
+    sweep.setAttribute("aria-hidden", "true");
+    document.body.appendChild(sweep);
+
+    const cameFromSite = (() => {
+        try {
+            return document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch {
+            return false;
+        }
+    })();
+
+    const nativePageTransitions = "onpagereveal" in window && CSS.supports("view-transition-name: a");
+
+    if (cameFromSite && motionOK()) {
+        root.classList.add("page-arriving");
+        if (!nativePageTransitions) root.classList.add("page-entering");
+        window.setTimeout(() => root.classList.remove("page-arriving", "page-entering"), 1000);
+    }
+
+    if (!nativePageTransitions && motionOK()) {
+        document.addEventListener("click", event => {
+            if (event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            const link = event.target.closest("a[href]");
+            if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+            const url = new URL(link.href, location.href);
+            if (url.origin !== location.origin) return;
+            if (url.pathname === location.pathname && url.hash) return;
+            if (!/\.html$|\/$/.test(url.pathname)) return;
+
+            event.preventDefault();
+            root.classList.add("page-leaving");
+            window.setTimeout(() => { location.href = url.href; }, 300);
+        });
+
+        // back/forward cache: never come back to a faded page
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) root.classList.remove("page-leaving");
+        });
+    }
+
+
+    /* =====================================================
        HERO SHOWCASE — three cards at different depths
     ===================================================== */
 

@@ -8655,7 +8655,7 @@ html.theme-fading body * {
         box-shadow 0.45s var(--ease-out) !important;
 }
 
-/* smooth fade between pages (supported browsers) */
+/* page-to-page transitions: see section 36 */
 @view-transition {
     navigation: auto;
 }
@@ -9023,4 +9023,153 @@ html[data-theme="light"] .about-introduction .home-section-heading p {
 
 html[data-theme="light"] .about-introduction .home-section-heading .section-kicker {
     color: var(--accent);
+}
+
+
+
+/* =========================================================
+   36. PAGE TRANSITIONS (myweb 4.12)
+   Cross-document View Transitions: the nav bar stays put,
+   the old page lifts away and the new one rises in behind
+   an accent sweep line. Browsers without support get the
+   JS fallback in motion.js (html.page-leaving / page-entering).
+========================================================= */
+
+/* the nav bar is its own layer, so it stays still between pages */
+.navbar {
+    view-transition-name: site-nav;
+}
+
+.scroll-progress {
+    view-transition-name: scroll-progress;
+}
+
+/* the theme switch must capture the whole page as one picture */
+html.theme-switching .navbar,
+html.theme-switching .scroll-progress {
+    view-transition-name: none;
+}
+
+html:not(.theme-switching)::view-transition-group(root) {
+    animation-duration: 0.7s;
+}
+
+html:not(.theme-switching)::view-transition-old(root) {
+    animation: pageOut 0.38s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+html:not(.theme-switching)::view-transition-new(root) {
+    animation: pageIn 0.75s var(--ease-out) 0.12s both;
+}
+
+::view-transition-group(site-nav) {
+    animation: none;
+}
+
+::view-transition-old(site-nav) {
+    display: none;
+}
+
+::view-transition-new(site-nav) {
+    animation: none;
+}
+
+::view-transition-old(scroll-progress),
+::view-transition-new(scroll-progress) {
+    animation: none;
+}
+
+@keyframes pageOut {
+    to {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.985);
+        filter: blur(6px);
+    }
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+        clip-path: inset(6% 0 0 0 round 24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        clip-path: inset(0 0 0 0 round 0);
+    }
+}
+
+/* accent line that sweeps across under the nav while a page loads */
+.page-sweep {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    z-index: 1101;
+    width: 100%;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent), #7b61ff, transparent);
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+html.page-arriving .page-sweep {
+    animation: pageSweep 0.9s var(--ease-out) both;
+}
+
+@keyframes pageSweep {
+    0%   { transform: translateX(-100%); opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+}
+
+
+/* ---------- Fallback (no cross-document View Transitions) ---------- */
+
+html.page-leaving main,
+html.page-leaving footer {
+    opacity: 0;
+    translate: 0 -24px;
+    filter: blur(6px);
+    transition:
+        opacity 0.32s cubic-bezier(0.7, 0, 0.84, 0),
+        translate 0.32s cubic-bezier(0.7, 0, 0.84, 0),
+        filter 0.32s cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+html.page-entering main,
+html.page-entering footer {
+    animation: pageInFallback 0.75s var(--ease-out) both;
+}
+
+@keyframes pageInFallback {
+    from {
+        opacity: 0;
+        translate: 0 36px;
+    }
+    to {
+        opacity: 1;
+        translate: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:not(.theme-switching)::view-transition-old(root),
+    html:not(.theme-switching)::view-transition-new(root) {
+        animation: none;
+    }
+
+    html.page-leaving main,
+    html.page-leaving footer,
+    html.page-entering main,
+    html.page-entering footer,
+    html.page-arriving .page-sweep {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        translate: none;
+        filter: none;
+    }
 }
