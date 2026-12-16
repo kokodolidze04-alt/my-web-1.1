@@ -65,6 +65,7 @@
         defer
     ></script>
     <script src="motion.js" defer></script>
+    <script src="app-modal.js" defer></script>
 
 </head>
 
@@ -490,6 +491,78 @@
 
 
 <!-- =====================================================
+     iOS & macOS APPS
+===================================================== -->
+<section class="home-section web-ios" id="ios" aria-labelledby="web-ios-title">
+    <div class="home-section-heading">
+        <span class="section-kicker" data-i18n="web_ios_kicker">BEYOND THE WEB</span>
+        <h2 id="web-ios-title" data-i18n="web_ios_title">Need an app, not a website?</h2>
+        <p data-i18n="web_ios_desc">Besides websites, I build native apps for iPhone, iPad and Mac.</p>
+    </div>
+
+    <div class="home-service-grid">
+        <article class="home-service-card home-service-ios service-feature-card">
+            <div class="service-feature-visual service-ios-visual" aria-hidden="true">
+                <div class="ios-visual-mac">
+                    <div class="ios-visual-mac-top"><span></span><span></span><span></span></div>
+                    <div class="ios-visual-mac-body">
+                        <i class="ios-visual-side"></i>
+                        <i class="ios-visual-page"></i>
+                    </div>
+                </div>
+                <div class="ios-visual-phone">
+                    <span class="ios-visual-island"></span>
+                    <div class="ios-visual-apps">
+                        <i></i><i></i><i></i><i></i>
+                        <i></i><i></i><i></i><i></i>
+                    </div>
+                    <span class="ios-visual-home"></span>
+                </div>
+                <span class="service-visual-caption">SWIFT · SWIFTUI · APP STORE</span>
+            </div>
+
+            <div class="service-feature-body">
+                <div class="service-card-topline">
+                    <span class="service-number">06</span>
+                    <i data-lucide="smartphone" aria-hidden="true"></i>
+                </div>
+
+                <span class="service-feature-kicker" data-i18n="home_ios_kicker">iOS &amp; macOS DEVELOPMENT</span>
+
+                <h3 data-i18n="home_ios_title">Apps for iPhone, iPad and Mac.</h3>
+
+                <p data-i18n="home_ios_desc">
+                    Native apps built with Swift and SwiftUI. Fast, clean and
+                    designed the way Apple users expect.
+                </p>
+
+                <ul class="ios-feature-list">
+                    <li data-i18n="home_ios_point_one">Native iOS and macOS apps in Swift and SwiftUI</li>
+                    <li data-i18n="home_ios_point_two">Interface design that follows Apple’s guidelines</li>
+                    <li data-i18n="home_ios_point_three">iPhone, iPad and Mac from one shared codebase</li>
+                    <li data-i18n="home_ios_point_four">iCloud sync, notifications and widgets</li>
+                    <li data-i18n="home_ios_point_five">TestFlight testing and App Store publishing</li>
+                    <li data-i18n="home_ios_point_six">Updates and support after launch</li>
+                </ul>
+
+                <div class="ios-card-actions">
+                    <a class="service-card-link ios-more-link" href="about.html#ios">
+                        <span data-i18n="home_ios_more">Learn more</span>
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <button class="primary-btn need-app-btn" type="button" data-app-modal-open>
+                        <i data-lucide="smartphone" aria-hidden="true"></i>
+                        <span data-i18n="need_app_btn">Need an app?</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+
+<!-- =====================================================
      WHY CHOOSE US
 ===================================================== -->
 <section class="home-section web-why">
@@ -565,6 +638,57 @@
 </section>
 
 </main>
+
+
+<dialog class="app-modal" id="app-modal" aria-labelledby="app-modal-title">
+    <div class="app-modal-inner">
+        <button class="app-modal-close" type="button" autofocus data-app-modal-close
+                aria-label="Close" data-i18n-aria="app_modal_close">
+            <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+
+        <header class="app-modal-head">
+            <span class="app-modal-icon" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+            <span class="section-kicker" data-i18n="app_modal_kicker">iOS &amp; macOS APPS</span>
+            <h2 id="app-modal-title" data-i18n="app_modal_title">Need an app?</h2>
+            <p data-i18n="app_modal_desc">I build native apps for iPhone, iPad and Mac, from the idea to the App Store. Here is what that includes and how we would work together.</p>
+        </header>
+
+        <div class="app-modal-grid">
+            <section class="app-modal-section">
+                <h3 data-i18n="app_modal_inc_title">What's included</h3>
+                <ul class="app-modal-list">
+                    <li><i data-lucide="pen-tool" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_1_t">Design</strong><span data-i18n="app_modal_inc_1_d">Screens, flows and a clickable prototype before any code is written.</span></div></li>
+                    <li><i data-lucide="code-xml" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_2_t">Native development</strong><span data-i18n="app_modal_inc_2_d">Swift and SwiftUI: fast, smooth and right at home on Apple devices.</span></div></li>
+                    <li><i data-lucide="layers" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_3_t">Features you need</strong><span data-i18n="app_modal_inc_3_d">Accounts, payments, iCloud sync, notifications, widgets, offline mode.</span></div></li>
+                    <li><i data-lucide="rocket" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_4_t">App Store launch</strong><span data-i18n="app_modal_inc_4_d">TestFlight beta, screenshots, store listing and review submission.</span></div></li>
+                    <li><i data-lucide="life-buoy" aria-hidden="true"></i><div><strong data-i18n="app_modal_inc_5_t">Support</strong><span data-i18n="app_modal_inc_5_d">Fixes, updates for new iOS versions and new features after launch.</span></div></li>
+                </ul>
+            </section>
+
+            <section class="app-modal-section">
+                <h3 data-i18n="app_modal_proc_title">How we work</h3>
+                <ol class="app-modal-steps">
+                    <li><span class="app-step-num">01</span><div><strong data-i18n="app_modal_step_1_t">Free consultation</strong><span data-i18n="app_modal_step_1_d">We talk about the idea, the users and the goal.</span></div></li>
+                    <li><span class="app-step-num">02</span><div><strong data-i18n="app_modal_step_2_t">Plan and design</strong><span data-i18n="app_modal_step_2_d">Feature list, timeline, price and the first screens.</span></div></li>
+                    <li><span class="app-step-num">03</span><div><strong data-i18n="app_modal_step_3_t">Build and test</strong><span data-i18n="app_modal_step_3_d">You get test builds on your own iPhone along the way.</span></div></li>
+                    <li><span class="app-step-num">04</span><div><strong data-i18n="app_modal_step_4_t">Launch</strong><span data-i18n="app_modal_step_4_d">We publish to the App Store and keep improving it.</span></div></li>
+                </ol>
+            </section>
+        </div>
+
+        <div class="app-modal-cta">
+            <div>
+                <h4 data-i18n="app_modal_cta_title">The price depends on the app.</h4>
+                <p data-i18n="app_modal_cta_desc">Let's start with a free consultation. No obligation, just a clear plan.</p>
+            </div>
+            <div class="app-modal-cta-actions">
+                <a class="primary-btn" href="consult.html" data-i18n="app_modal_cta_consult">Book a free consultation</a>
+                <a class="secondary-btn" href="cont.html" data-i18n="app_modal_cta_contact">Contact me</a>
+            </div>
+        </div>
+    </div>
+</dialog>
 
 
 <!-- =====================================================
