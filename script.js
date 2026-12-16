@@ -2227,7 +2227,7 @@ const translations = {
             "KOKOS-LAB · DIGITAL STUDIO",
 
         home_hero_title:
-            "The web apps<br><span>you need.</span>",
+            "The websites and apps<br><span>you need.</span>",
 
         home_hero_desc:
             "I build modern websites and create 3D product visuals that turn ideas into polished digital experiences.",
@@ -3376,7 +3376,7 @@ project_appointly_preview:
             "KOKOS-LAB · ციფრული სტუდია",
 
         home_hero_title:
-            "ვებ-აპლიკაციები,<br>რომლებიც <span>გჭირდება.</span>",
+            "ვებსაიტები და აპლიკაციები,<br>რომლებიც <span>გჭირდება.</span>",
 
         home_hero_desc:
             "ვქმნი თანამედროვე ვებსაიტებსა და 3D პროდუქტის ვიზუალიზაციებს, რომლებიც იდეებს დახვეწილ ციფრულ გამოცდილებად აქცევს.",
