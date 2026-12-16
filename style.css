@@ -10617,10 +10617,17 @@ html[data-theme="light"] .app-work-shot {
     min-width: 0;
 }
 
-.about-portrait {
+.about-portrait-col {
     position: relative;
     z-index: 2;
     flex: 0 0 clamp(280px, 30vw, 400px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.about-portrait {
+    position: relative;
     margin: 0;
     padding: 28px;
 }
@@ -10709,7 +10716,7 @@ html[data-theme="light"] .app-work-shot {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-html.js-motion .about-portrait {
+html.js-motion .about-portrait-col {
     animation: heroRise 1.4s var(--ease-out) both 0.3s;
 }
 
@@ -10719,10 +10726,13 @@ html.js-motion .about-portrait {
         align-items: stretch;
     }
 
-    .about-portrait {
+    .about-portrait-col {
         flex: none;
-        width: min(340px, 82vw);
+        width: min(340px, 86vw);
         margin: 8px auto 0;
+    }
+
+    .about-portrait {
         padding: 22px;
     }
 }
@@ -10832,4 +10842,74 @@ html[data-theme="light"] .logo-mark-cursor {
 .home-final-cta > .primary-btn,
 .home-final-cta > .secondary-btn {
     flex-shrink: 0;
+}
+
+
+/* ---------- CV buttons under the portrait (myweb 4.25) ---------- */
+
+.about-cv-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 28px;
+}
+
+.about-cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 14px;
+    background: rgba(56, 189, 248, 0.07);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-cv-btn svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: #38bdf8;
+}
+
+.about-cv-btn:hover,
+.about-cv-btn:focus-visible {
+    border-color: rgba(56, 189, 248, 0.9);
+    background: rgba(56, 189, 248, 0.14);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+html[data-theme="light"] .about-cv-btn {
+    border-color: rgba(11, 106, 138, 0.35);
+    background: rgba(56, 189, 248, 0.08);
+}
+
+html[data-theme="light"] .about-cv-btn svg {
+    color: #0b6a8a;
+}
+
+@media (max-width: 999px) {
+    .about-cv-actions {
+        padding: 0 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .about-cv-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-cv-btn {
+        transition: none;
+    }
 }
