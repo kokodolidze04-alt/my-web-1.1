@@ -40,16 +40,14 @@
         </a>
 
         <nav class="nav-links" aria-label="Main Navigation">
-            <ul>
-                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
-                <li><a href="web.html" data-i18n="nav_services">Services</a></li>
-                <li><a href="about.html" data-i18n="nav_about">About</a></li>
-                <li><a href="cont.html" data-i18n="nav_contact">Contact</a></li>
-                <li>
-                    <button id="lang-toggle" class="lang-btn" type="button">GE</button>
-                </li>
-            </ul>
-        </nav>
+        <ul>
+            <li><a href="web.html" data-i18n="nav_services">Services</a></li>
+            <li><a href="courses.html" class="active" aria-current="page" data-i18n="nav_courses">Courses</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a href="cont.html" data-i18n="nav_contact">Contact</a></li>
+            <li><button id="lang-toggle" class="lang-btn" type="button">GE</button></li>
+        </ul>
+    </nav>
     </header>
 
     <!-- =====================================================
@@ -71,8 +69,13 @@
                     დაეუფლე <span>3D სამყაროს</span> და გახდი გლობალური ინდუსტრიის ნაწილი
                 </h1>
                 <p class="course-hero-desc" data-i18n="course_hero_desc">
-                    3D გრაფიკა უკვე დიდი ხანია გასცდა უბრალო ჰობის ფარგლებს და თანამედროვე ციფრული ეკონომიკის ერთ-ერთ ყველაზე მოთხოვნად მიმართულებად იქცა. Blender-ი არის XXI საუკუნის ყველაზე სწრაფად მზარდი 3D ინსტრუმენტი, რომელიც გაძლევს სრულ თავისუფლებას — შექმნა ციფრული სამყაროები, პერსონაჟები, პროდუქციის ვიზუალიზაციები და თამაშის ასეტები. ჩვენი სასწავლო პროგრამა შექმნილია იმისათვის, რომ ნულიდან პრაქტიკულ შედეგამდე მიგიყვანოს, ჩამოგიყალიბოს სწორი ტექნიკური აზროვნება და მოგამზადოს რეალურ პროექტებზე მუშაობისთვის.
+                    Learn Blender from zero to real 3D work: modeling, materials, lighting and rendering. A practical program that ends with a final project of your own.
                 </p>
+
+                <div class="course-hero-actions">
+                    <a href="#course-plans" class="primary-btn" data-i18n="course_cta_plans">View course plans</a>
+                    <a href="cont.html" class="secondary-btn" data-i18n="course_cta_ask">Ask a question</a>
+                </div>
             </div>
 
             <!-- BENTO GRID INFO CARDS -->
@@ -123,7 +126,7 @@
             </div>
 
             <!-- COURSES GRID -->
-            <div class="pricing-grid course-grid">
+            <div class="pricing-grid course-grid" id="course-plans">
 
                 <!-- COURSE 01 (12 პუნქტი) -->
                 <article class="pricing-card course-card">
@@ -293,15 +296,18 @@
          FOOTER
     ===================================================== -->
     <footer class="glass-footer">
-        <div class="footer-inner">
-            <p data-i18n="footer_rights">© 2026 KOKOS-LAB. All rights reserved.</p>
-            <div class="footer-nav">
-                <a href="index.html" data-i18n="nav_home">Home</a>
-                <a href="web.html" data-i18n="nav_services">Services</a>
-                <a href="cont.html" data-i18n="nav_contact">Contact</a>
-            </div>
-        </div>
-    </footer>
+    <div class="footer-inner">
+        <p data-i18n="footer_rights">© 2026 KOKOS-LAB. All rights reserved.</p>
+        <nav class="footer-nav" aria-label="Footer">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="web.html" data-i18n="nav_services">Services</a>
+            <a href="courses.html" data-i18n="nav_courses">Courses</a>
+            <a href="consult.html" data-i18n="footer_consultation">Consultation</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="cont.html" data-i18n="nav_contact">Contact</a>
+        </nav>
+    </div>
+</footer>
 
 </body>
 </html>

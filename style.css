@@ -7121,195 +7121,6 @@ iframe {
 
 
 /* =========================================================
-   AUDIENCE ROUTING MODAL — WEB PAGE
-========================================================= */
-
-body.audience-modal-open {
-    overflow: hidden;
-}
-
-.audience-modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 5000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(3, 5, 8, 0.82);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 240ms ease, visibility 240ms ease;
-}
-
-.audience-modal-overlay.is-hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.audience-modal {
-    position: relative;
-    width: min(100%, 510px);
-    padding: clamp(26px, 5vw, 42px);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 24px;
-    background:
-        radial-gradient(circle at 90% 0%, rgba(0, 240, 255, 0.08), transparent 38%),
-        rgba(12, 14, 17, 0.97);
-    box-shadow: 0 28px 100px rgba(0, 0, 0, 0.55);
-    color: #f4f4f4;
-}
-
-.audience-modal-close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.04);
-    color: #a6a6a6;
-    cursor: pointer;
-    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.audience-modal-close:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.22);
-}
-
-.audience-modal-kicker {
-    display: inline-block;
-    margin-bottom: 16px;
-    color: var(--accent, #00f0ff);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-}
-
-.audience-modal h2 {
-    max-width: 390px;
-    margin: 0 32px 14px 0;
-    color: #fff;
-    font-size: clamp(1.7rem, 5vw, 2.25rem);
-    font-weight: 600;
-    line-height: 1.16;
-    letter-spacing: -0.04em;
-}
-
-.audience-modal > p,
-.audience-modal-employer p {
-    margin: 0;
-    color: #b8bdc4;
-    font-size: 0.94rem;
-    line-height: 1.75;
-}
-
-.audience-modal-divider {
-    height: 1px;
-    margin: 24px 0;
-    background: rgba(255, 255, 255, 0.09);
-}
-
-.audience-modal-employer-title {
-    display: block;
-    margin-bottom: 8px;
-    color: #f2f4f6;
-    font-size: 0.98rem;
-    font-weight: 600;
-}
-
-.audience-modal-employer p {
-    font-size: 0.88rem;
-    line-height: 1.7;
-}
-
-.audience-modal-actions {
-    display: grid;
-    gap: 11px;
-    margin-top: 28px;
-}
-
-.audience-modal-primary,
-.audience-modal-secondary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 50px;
-    padding: 13px 18px;
-    border-radius: 12px;
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 650;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.audience-modal-primary {
-    border: 1px solid var(--accent, #00f0ff);
-    background: var(--accent, #00f0ff);
-    color: #05080a;
-    box-shadow: 0 0 24px rgba(0, 240, 255, 0.15);
-}
-
-.audience-modal-primary:hover {
-    transform: translateY(-1px);
-    background: #63f5ff;
-}
-
-.audience-modal-secondary {
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: rgba(255, 255, 255, 0.025);
-    color: #7d858d;
-}
-
-.audience-modal-secondary:hover {
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.055);
-    color: #b8c0c8;
-}
-
-@media (max-width: 520px) {
-    .audience-modal-overlay {
-        padding: 16px;
-    }
-
-    .audience-modal {
-        padding: 28px 22px;
-        border-radius: 20px;
-    }
-
-    .audience-modal h2 {
-        font-size: 1.7rem;
-    }
-
-    .audience-modal-actions {
-        margin-top: 22px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .audience-modal-overlay,
-    .audience-modal-primary,
-    .audience-modal-secondary {
-        transition: none;
-    }
-}
-
-
-
-/* =========================================================
    HOME SERVICE CARDS — RGB / ARGB ANIMATED EDGE LIGHT
    RGB colors travel around the thin border only.
    Card backgrounds and content remain unchanged.
@@ -8034,5 +7845,421 @@ html.i18n-pending body {
 
     .contact-method span {
         font-size: 13px;
+    }
+}
+
+
+
+/* =========================================================
+   33. UX PASS (myweb 4.7)
+   Readable type floor, contrast, Georgian letter-spacing,
+   calmer background, active nav state, shorter hero and
+   the new small components (status, CTAs, notes).
+========================================================= */
+
+:root {
+    --text-dim: #9a9a9a;
+    --text-faint: #858585;
+}
+
+
+/* ---------- Background: faint, fades toward the bottom ---------- */
+
+#matrix-canvas {
+    opacity: 0.09;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 40%, transparent 85%);
+}
+
+
+/* ---------- Navigation ---------- */
+
+.nav-links a {
+    color: #b3b3b3;
+}
+
+.nav-links a.active {
+    color: var(--text);
+}
+
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+@media (min-width: 601px) {
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .lang-btn {
+        min-height: 36px;
+        font-size: 12px;
+    }
+}
+
+
+/* ---------- Buttons ---------- */
+
+.primary-btn,
+.secondary-btn,
+.opportunity-button,
+.submit-btn {
+    font-size: 14px;
+}
+
+.details-btn,
+.course-btn {
+    font-size: 13px;
+}
+
+.primary-btn {
+    background: #2ee6f2;
+    border-color: #2ee6f2;
+    box-shadow: 0 0 24px rgba(0,240,255,0.08);
+}
+
+.primary-btn:hover {
+    background: #6ef0f8;
+}
+
+
+/* ---------- Small labels: readable floor + contrast ---------- */
+
+.hero-eyebrow,
+.section-kicker,
+.card-eyebrow,
+.service-feature-kicker,
+.service-visual-caption,
+.opportunity-eyebrow,
+.opportunity-label,
+.popular-badge,
+.card-section h4,
+.price span,
+.social-title,
+.faq-number,
+.consult-intro-line small,
+.section-title > span,
+.project-preview-label,
+.project-status-live,
+.project-card-number,
+.project-concept-caption,
+.project-tech-stack span,
+.about-experience-skills span,
+.about-experience-number,
+.final-project-badge,
+.service-feature-tags span,
+.opportunity-workstyle-tags span,
+.position-point > span,
+.process-card > span,
+.hero-person span,
+.hero-note,
+.contact-method small,
+.info-row small,
+.circle-btn span {
+    font-size: 12px;
+}
+
+.hero-eyebrow,
+.card-eyebrow,
+.social-title,
+.card-section h4,
+.consult-intro-line small,
+.contact-method small,
+.info-row small {
+    color: #a3a3a3;
+}
+
+.faq-number,
+.project-card-number,
+.process-card > span {
+    color: #8c8c8c;
+}
+
+.hero-person strong {
+    font-size: 14px;
+}
+
+/* Georgian script: no tracking on labels, gentle tracking on headings */
+
+html[lang="ka"] .hero-eyebrow,
+html[lang="ka"] .section-kicker,
+html[lang="ka"] .card-eyebrow,
+html[lang="ka"] .service-feature-kicker,
+html[lang="ka"] .opportunity-eyebrow,
+html[lang="ka"] .opportunity-label,
+html[lang="ka"] .popular-badge,
+html[lang="ka"] .card-section h4,
+html[lang="ka"] .social-title,
+html[lang="ka"] .consult-intro-line small,
+html[lang="ka"] .contact-method small,
+html[lang="ka"] .info-row small,
+html[lang="ka"] .section-title > span {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[lang="ka"] h1,
+html[lang="ka"] h2,
+html[lang="ka"] h3 {
+    letter-spacing: -0.015em;
+}
+
+
+/* ---------- Body text floor ---------- */
+
+.positioning-points .position-point > p,
+.process-grid .process-card > p,
+.faq-item .faq-content > p,
+.form-header > p,
+.about-project-main > p,
+.final-step-card > p,
+.card-body .card-section li,
+.card-header.toggle-header > p,
+.direct-contacts .info-row > span,
+.contact-links .contact-method > span,
+.project-card-footer > span,
+.workflow-steps > span {
+    font-size: 14px;
+}
+
+.faq-item .faq-content > p,
+.form-header > p,
+.card-header.toggle-header > p {
+    color: #a8a8a8;
+}
+
+.back-btn span {
+    font-size: 13px;
+}
+
+
+/* ---------- Footer ---------- */
+
+.footer-inner p,
+.footer-nav a {
+    font-size: 13px;
+    color: #8f8f8f;
+}
+
+.footer-nav {
+    flex-wrap: wrap;
+}
+
+.footer-nav a:hover {
+    color: var(--text);
+}
+
+
+/* ---------- Home hero: shorter so the person row is visible ---------- */
+
+.home-hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 72px);
+    padding-bottom: 72px;
+}
+
+@media (min-width: 601px) {
+
+    .home-hero-content {
+        width: min(920px, 100%);
+    }
+
+    .home-hero h1 {
+        max-width: 920px;
+        font-size: clamp(40px, 4.4vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+    }
+}
+
+.primary-btn,
+.secondary-btn {
+    white-space: nowrap;
+}
+
+.hero-projects-link,
+.web-hire-note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-projects-link {
+    margin: -22px 0 36px;
+}
+
+.hero-projects-link svg,
+.web-hire-note a svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition);
+}
+
+.hero-projects-link:hover svg,
+.web-hire-note a:hover svg {
+    transform: translateX(3px);
+}
+
+
+/* ---------- Web page: inline hire note (replaces the modal) ---------- */
+
+.web-hire-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 22px;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+
+/* ---------- Consult & courses: CTAs at the top ---------- */
+
+.consult-intro-desc {
+    max-width: 620px;
+    margin: 18px 0 26px;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.consult-intro-actions,
+.course-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.course-hero-actions {
+    margin-top: 26px;
+}
+
+.course-hero-desc {
+    max-width: 680px;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+#course-plans {
+    scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+
+/* ---------- Contact form ---------- */
+
+.input-group label {
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.input-wrapper input,
+.input-wrapper textarea {
+    font-size: 15px;
+}
+
+.textarea-wrapper > svg {
+    top: 17px;
+    transform: none;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.form-status {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.form-status[data-state="success"] {
+    border-color: rgba(119,243,192,0.35);
+    color: #9ff5cf;
+}
+
+.form-status[data-state="error"] {
+    border-color: rgba(255,77,103,0.35);
+    color: #ff97a7;
+}
+
+.form-note,
+.form-note span {
+    font-size: 13px;
+}
+
+
+/* ---------- Contact: labelled social buttons ---------- */
+
+.circle-links {
+    gap: 10px;
+}
+
+.circle-btn {
+    width: auto;
+    height: 44px;
+    min-width: 0;
+    min-height: 44px;
+    gap: 8px;
+    padding: 0 16px 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-soft);
+}
+
+.circle-btn::after {
+    content: attr(aria-label);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+
+    .home-hero {
+        padding-top: calc(var(--nav-height) + 40px);
+        padding-bottom: 48px;
+    }
+
+    .hero-projects-link {
+        margin: -12px 0 28px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-links ul {
+        gap: 2px;
+    }
+
+    /* 16px prevents iOS from zooming into the field */
+    .input-wrapper input,
+    .input-wrapper textarea {
+        font-size: 16px;
+    }
+
+    .consult-intro-actions .primary-btn,
+    .consult-intro-actions .secondary-btn,
+    .course-hero-actions .primary-btn,
+    .course-hero-actions .secondary-btn {
+        flex: 1 1 100%;
     }
 }

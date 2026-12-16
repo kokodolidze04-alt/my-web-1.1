@@ -90,52 +90,14 @@
     </a>
 
 
-    <nav
-        class="nav-links"
-        aria-label="Main Navigation"
-    >
-
+    <nav class="nav-links" aria-label="Main Navigation">
         <ul>
-
-            <li>
-                <a
-                    href="index.html"
-                    data-i18n="nav_home"
-                >
-                    Home
-                </a>
-            </li>
-
-            <li>
-                <a
-                    href="cont.html"
-                    data-i18n="nav_contact"
-                >
-                    Contact
-                </a>
-            </li>
-
-            <li>
-                <a
-                    href="about.html"
-                    data-i18n="nav_about"
-                >
-                    About
-                </a>
-            </li>
-
-            <li>
-                <button
-                    id="lang-toggle"
-                    class="lang-btn"
-                    type="button"
-                >
-                    GE
-                </button>
-            </li>
-
+            <li><a href="web.html" class="active" aria-current="page" data-i18n="nav_services">Services</a></li>
+            <li><a href="courses.html" data-i18n="nav_courses">Courses</a></li>
+            <li><a href="about.html" data-i18n="nav_about">About</a></li>
+            <li><a href="cont.html" data-i18n="nav_contact">Contact</a></li>
+            <li><button id="lang-toggle" class="lang-btn" type="button">GE</button></li>
         </ul>
-
     </nav>
 
 </header>
@@ -143,79 +105,6 @@
 
 
 
-<!-- =====================================================
-     AUDIENCE ROUTING MODAL
-===================================================== -->
-<div
-    class="audience-modal-overlay"
-    id="audience-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="audience-modal-title"
-    aria-describedby="audience-modal-description"
-    aria-hidden="true"
->
-    <div class="audience-modal">
-        <button
-            class="audience-modal-close"
-            id="audience-modal-close"
-            type="button"
-            aria-label="Close dialog"
-        >
-            <i data-lucide="x" aria-hidden="true"></i>
-        </button>
-
-        <span class="audience-modal-kicker">KOKOS-LAB / WEB STUDIO</span>
-
-        <h2 id="audience-modal-title"
-            data-modal-en="Welcome to Web Studio"
-            data-modal-ka="მოგესალმებით Web Studio-ში">
-            Welcome to Web Studio
-        </h2>
-
-        <p id="audience-modal-description"
-           data-modal-en="This space is dedicated to custom website projects and one-time client orders."
-           data-modal-ka="ეს სივრცე განკუთვნილია ვებ-პროექტების ინდივიდუალური შეკვეთებისა და ერთჯერადი კლიენტური პროექტებისთვის.">
-            This space is dedicated to custom website projects and one-time client orders.
-        </p>
-
-        <div class="audience-modal-divider"></div>
-
-        <div class="audience-modal-employer">
-            <span class="audience-modal-employer-title"
-                  data-modal-en="Looking to hire a developer?"
-                  data-modal-ka="ეძებთ დეველოპერს თქვენი კომპანიისთვის?">
-                Looking to hire a developer?
-            </span>
-            <p data-modal-en="Explore my professional profile, selected projects, and AI-assisted development workflow."
-               data-modal-ka="გაეცანით ჩემს პროფესიულ პროფილს, შერჩეულ პროექტებსა და AI-ით გაძლიერებულ სამუშაო პროცესს.">
-                Explore my professional profile, selected projects, and AI-assisted development workflow.
-            </p>
-        </div>
-
-        <div class="audience-modal-actions">
-            <button
-                class="audience-modal-primary"
-                id="audience-modal-continue"
-                type="button"
-                data-modal-en="Continue to Web Services"
-                data-modal-ka="ვებ-სერვისებზე გადასვლა"
-            >
-                Continue to Web Services
-                <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-
-            <a
-                class="audience-modal-secondary"
-                href="about.html"
-                data-modal-en="View Developer Profile"
-                data-modal-ka="დეველოპერის პროფილის ნახვა"
-            >
-                View Developer Profile
-            </a>
-        </div>
-    </div>
-</div>
 
 <main>
 
@@ -275,6 +164,14 @@
                 GET A FREE CONSULTATION
             </a>
         </div>
+
+        <p class="web-hire-note">
+            <span data-i18n="web_hire_note">Hiring a developer for your company?</span>
+            <a href="about.html">
+                <span data-i18n="web_hire_link">View developer profile</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+        </p>
 
     </div>
 
@@ -647,11 +544,14 @@
 <footer class="glass-footer">
     <div class="footer-inner">
         <p data-i18n="footer_rights">© 2026 KOKOS-LAB. All rights reserved.</p>
-        <div class="footer-nav">
+        <nav class="footer-nav" aria-label="Footer">
             <a href="index.html" data-i18n="nav_home">Home</a>
-            <a href="cont.html" data-i18n="footer_consultation">Consultation</a>
-            <a href="cont.html" data-i18n="footer_contact">Contact</a>
-        </div>
+            <a href="web.html" data-i18n="nav_services">Services</a>
+            <a href="courses.html" data-i18n="nav_courses">Courses</a>
+            <a href="consult.html" data-i18n="footer_consultation">Consultation</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="cont.html" data-i18n="nav_contact">Contact</a>
+        </nav>
     </div>
 </footer>
 

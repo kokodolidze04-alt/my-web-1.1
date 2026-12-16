@@ -9,75 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // =====================================================
-    // AUDIENCE ROUTING MODAL (client orders vs. hiring)
-    // =====================================================
-
-    const audienceModal = document.getElementById("audience-modal");
-    const audienceContinue = document.getElementById("audience-modal-continue");
-    const audienceClose = document.getElementById("audience-modal-close");
-
-    if (audienceModal) {
-        const modalCopyNodes = audienceModal.querySelectorAll("[data-modal-en][data-modal-ka]");
-        const sessionKey = "kokos-web-audience-modal-seen";
-
-        const updateAudienceModalLanguage = () => {
-            const lang = localStorage.getItem("kokos-lang") === "en" ? "en" : "ka";
-
-            modalCopyNodes.forEach(node => {
-                node.textContent = node.getAttribute(`data-modal-${lang}`);
-            });
-
-            if (audienceClose) {
-                audienceClose.setAttribute(
-                    "aria-label",
-                    lang === "ka" ? "ფანჯრის დახურვა" : "Close dialog"
-                );
-            }
-        };
-
-        const closeAudienceModal = () => {
-            audienceModal.classList.add("is-hidden");
-            audienceModal.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("audience-modal-open");
-            sessionStorage.setItem(sessionKey, "1");
-        };
-
-        updateAudienceModalLanguage();
-
-        if (sessionStorage.getItem(sessionKey) !== "1") {
-            audienceModal.classList.remove("is-hidden");
-            audienceModal.setAttribute("aria-hidden", "false");
-            document.body.classList.add("audience-modal-open");
-
-            if (window.lucide) {
-                lucide.createIcons();
-            }
-        } else {
-            audienceModal.classList.add("is-hidden");
-            audienceModal.setAttribute("aria-hidden", "true");
-        }
-
-        audienceContinue?.addEventListener("click", closeAudienceModal);
-        audienceClose?.addEventListener("click", closeAudienceModal);
-
-        audienceModal.addEventListener("click", event => {
-            if (event.target === audienceModal) {
-                closeAudienceModal();
-            }
-        });
-
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && !audienceModal.classList.contains("is-hidden")) {
-                closeAudienceModal();
-            }
-        });
-
-        document.getElementById("lang-toggle")?.addEventListener(
-            "click",
-            () => window.setTimeout(updateAudienceModalLanguage, 0)
-        );
-    }
 
 
     // =====================================================
@@ -2262,6 +2193,19 @@ const translations = {
         nav_services: "Services",
         nav_work: "Approach",
         nav_contact: "Contact",
+        nav_courses: "Courses",
+        home_projects_link: "See selected projects",
+        cont_info_desc: "Write or call, whichever is easier for you.",
+        cont_form_sending: "Sending…",
+        cont_form_success: "Thanks! Your message has been sent. I'll reply to the email you entered.",
+        cont_form_error: "The message could not be sent. Your email app will open instead.",
+        consult_intro_desc: "A short call to understand your project, goals and budget, with no obligation.",
+        consult_cta_write: "Write a message",
+        consult_cta_call: "Call now",
+        course_cta_plans: "View course plans",
+        course_cta_ask: "Ask a question",
+        web_hire_note: "Hiring a developer for your company?",
+        web_hire_link: "View developer profile",
 
         home_page_title:
             "KOKOS-LAB | Web Development & 3D Visualization",
@@ -2768,7 +2712,7 @@ const translations = {
             "MESSAGING",
 
         consult_messaging_value:
-            "WhatsApp / Telegram",
+            "WhatsApp",
 
         consultation_name_placeholder:
             "Your name",
@@ -2852,10 +2796,10 @@ const translations = {
             "Tell me about your project...",
 
         cont_btn_send:
-            "Send via Email",
+            "Send message",
 
         cont_form_note:
-            "Your message will open directly in your email client.",
+            "Your details are used only to reply to you.",
 
         cont_follow_connect:
             "Follow & Connect",
@@ -3137,7 +3081,7 @@ const translations = {
         courses_page_title: "KOKOS-LAB | 3D Courses",
         course_kicker: "EDUCATION & MENTORSHIP",
         course_hero_title: "Master the <span>3D World</span> & Become Part of a Global Industry",
-        course_hero_desc: "3D graphics has long evolved beyond a simple hobby into one of the most in-demand fields of the modern digital economy. Blender is the fastest-growing 3D tool of the 21st century, giving you ultimate creative freedom to build digital worlds, characters, product visualizations, and game assets. Our curriculum is designed to guide you from absolute zero to practical, real-world results, instilling the right technical mindset to prepare you for commercial projects.",
+        course_hero_desc: "Learn Blender from zero to real 3D work: modeling, materials, lighting and rendering. A practical program that ends with a final project of your own.",
 
         // BENTO GRID CARDS
         blender_card1_title: "Why Choose Blender?",
@@ -3397,6 +3341,19 @@ project_appointly_preview:
         nav_services: "სერვისები",
         nav_work: "მიდგომა",
         nav_contact: "კონტაქტი",
+        nav_courses: "კურსები",
+        home_projects_link: "შერჩეული პროექტების ნახვა",
+        cont_info_desc: "მომწერე ან დამირეკე — როგორც შენთვის მოსახერხებელია.",
+        cont_form_sending: "იგზავნება…",
+        cont_form_success: "მადლობა! შეტყობინება გაიგზავნა. პასუხს მითითებულ ელფოსტაზე მიიღებ.",
+        cont_form_error: "შეტყობინება ვერ გაიგზავნა. სანაცვლოდ ელფოსტის აპი გაიხსნება.",
+        consult_intro_desc: "მოკლე ზარი, რომ გავიგო შენი პროექტი, მიზნები და ბიუჯეტი — ყოველგვარი ვალდებულების გარეშე.",
+        consult_cta_write: "მომწერე",
+        consult_cta_call: "დამირეკე",
+        course_cta_plans: "კურსების ნახვა",
+        course_cta_ask: "კითხვა მაქვს",
+        web_hire_note: "ეძებ დეველოპერს შენი კომპანიისთვის?",
+        web_hire_link: "დეველოპერის პროფილი",
 
         home_page_title:
             "KOKOS-LAB | ვებ დეველოპმენტი და 3D ვიზუალიზაცია",
@@ -3911,7 +3868,7 @@ project_appointly_preview:
             "მესენჯერი",
 
         consult_messaging_value:
-            "WhatsApp / Telegram",
+            "WhatsApp",
 
         consultation_name_placeholder:
             "შენი სახელი",
@@ -3995,10 +3952,10 @@ project_appointly_preview:
             "მომიყევი შენი პროექტის შესახებ...",
 
         cont_btn_send:
-            "გაგზავნა ელფოსტით",
+            "შეტყობინების გაგზავნა",
 
         cont_form_note:
-            "შენი შეტყობინება პირდაპირ შენს ელფოსტის აპში გაიხსნება.",
+            "შენს მონაცემებს მხოლოდ პასუხისთვის გამოვიყენებ.",
 
         cont_follow_connect:
             "გამოიწერე და დამიკავშირდი",
@@ -4281,7 +4238,7 @@ project_appointly_preview:
         courses_page_title: "KOKOS-LAB | 3D კურსები",
         course_kicker: "სწავლება და მენტორობა",
         course_hero_title: "დაეუფლე <span>3D სამყაროს</span> და გახდი გლობალური ინდუსტრიის ნაწილი",
-        course_hero_desc: "3D გრაფიკა უკვე დიდი ხანია გასცდა უბრალო ჰობის ფარგლებს და თანამედროვე ციფრული ეკონომიკის ერთ-ერთ ყველაზე მოთხოვნად მიმართულებად იქცა. Blender-ი არის XXI საუკუნის ყველაზე სწრაფად მზარდი 3D ინსტრუმენტი, რომელიც გაძლევს სრულ თავისუფლებას — შექმნა ციფრული სამყაროები, პერსონაჟები, პროდუქციის ვიზუალიზაციები და თამაშის ასეტები. ჩვენი სასწავლო პროგრამა შექმნილია იმისათვის, რომ ნულიდან პრაქტიკულ შედეგამდე მიგიყვანოს, ჩამოგიყალიბოს სწორი ტექნიკური აზროვნება და მოგამზადოს რეალურ პროექტებზე მუშაობისთვის.",
+        course_hero_desc: "ისწავლე Blender ნულიდან რეალურ 3D სამუშაომდე: მოდელირება, მასალები, განათება და რენდერი. პრაქტიკული პროგრამა, რომელიც შენი საბოლოო პროექტით სრულდება.",
 
         // BENTO GRID CARDS
         blender_card1_title: "რატომ სწორედ Blender?",
@@ -4822,58 +4779,77 @@ updateLanguage(
 
     if (contactForm) {
 
-        contactForm.addEventListener(
-            "submit",
-            event => {
+        const myEmail = "tornikedolidze04@gmail.com";
+        const formStatus = document.getElementById("form-status");
+        const submitBtn = contactForm.querySelector(".submit-btn");
 
-                event.preventDefault();
+        const t = key => {
+            const lang = localStorage.getItem("kokos-lang") === "en" ? "en" : "ka";
+            return (translations[lang] && translations[lang][key]) || key;
+        };
 
+        const showStatus = (key, state) => {
+            if (!formStatus) return;
+            formStatus.hidden = false;
+            formStatus.dataset.state = state;
+            formStatus.textContent = t(key);
+        };
 
-                const name =
-                    document.getElementById(
-                        "user_name"
-                    )?.value || "";
+        contactForm.addEventListener("submit", async event => {
 
+            event.preventDefault();
 
-                const email =
-                    document.getElementById(
-                        "user_email"
-                    )?.value || "";
+            const name = document.getElementById("user_name")?.value.trim() || "";
+            const email = document.getElementById("user_email")?.value.trim() || "";
+            const message = document.getElementById("message")?.value.trim() || "";
+            const subject = `New Project Inquiry from ${name}`;
 
+            showStatus("cont_form_sending", "pending");
+            if (submitBtn) submitBtn.disabled = true;
 
-                const message =
-                    document.getElementById(
-                        "message"
-                    )?.value || "";
+            try {
+                const response = await fetch(`https://formsubmit.co/ajax/${myEmail}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: subject,
+                        _replyto: email,
+                        _template: "table",
+                        _captcha: "false"
+                    })
+                });
 
+                const result = await response.json().catch(() => ({}));
 
-                const myEmail =
-                    "tornikedolidze04@gmail.com";
+                if (!response.ok || String(result.success) !== "true") {
+                    throw new Error(result.message || "send failed");
+                }
 
-
-                const subject =
-                    encodeURIComponent(
-                        `New Project Inquiry from ${name}`
-                    );
-
-
-                const body =
-                    encodeURIComponent(
-                        `Name: ${name}\n` +
-                        `Email: ${email}\n\n` +
-                        `Message:\n${message}`
-                    );
-
-
-                window.location.href =
-                    `mailto:${myEmail}?subject=${subject}&body=${body}`;
-
-
+                showStatus("cont_form_success", "success");
                 contactForm.reset();
 
-            }
-        );
+            } catch (error) {
 
+                // ფოლბექი: თუ სერვისი ვერ მუშაობს, შეტყობინება არ იკარგება
+                showStatus("cont_form_error", "error");
+
+                const body = encodeURIComponent(
+                    `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+                );
+
+                window.location.href =
+                    `mailto:${myEmail}?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
     }
 
 
@@ -5062,10 +5038,28 @@ updateLanguage(
         }
 
 
-        setInterval(
-            drawMatrix,
-            33
-        );
+        const reduceMotion =
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduceMotion) {
+
+            // მოძრაობის შემცირების რეჟიმში: მხოლოდ სტატიკური კადრი
+            for (let i = 0; i < 60; i++) drawMatrix();
+
+        } else {
+
+            let lastFrame = 0;
+
+            const loop = time => {
+                if (!document.hidden && time - lastFrame > 50) {
+                    drawMatrix();
+                    lastFrame = time;
+                }
+                requestAnimationFrame(loop);
+            };
+
+            requestAnimationFrame(loop);
+        }
 
 
         let lastWidth =
