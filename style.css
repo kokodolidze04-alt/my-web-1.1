@@ -10902,11 +10902,7 @@ html[data-theme="light"] .about-cv-btn svg {
     }
 }
 
-@media (max-width: 400px) {
-    .about-cv-actions {
-        grid-template-columns: 1fr;
-    }
-}
+
 
 @media (prefers-reduced-motion: reduce) {
     .about-cv-btn {
@@ -10932,4 +10928,24 @@ html[data-theme="light"] .about-cv-btn svg {
     display: none;
     width: 0;
     height: 0;
+}
+
+
+/* =========================================================
+   46. ABOUT HERO BALANCE (myweb 4.27)
+========================================================= */
+
+/* The two empty .hero-glow divs have no styles of their own; in the
+   flex row they each took a gap and pushed the text ~120px right. */
+.about-page .about-hero > .hero-glow {
+    display: none;
+}
+
+/* the column never grows past its basis; CV buttons stack when narrow */
+.about-portrait-col {
+    min-width: 0;
+}
+
+.about-cv-actions {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
