@@ -188,17 +188,47 @@
     </div>
 
 
-    <div
-        class="hero-orbit web-hero-orbit"
-        aria-hidden="true"
-    >
-        <div class="orbit-ring orbit-ring-one"></div>
-        <div class="orbit-ring orbit-ring-two"></div>
-        <div class="orbit-core">
-            <i data-lucide="code-2"></i>
-            <span>WEB</span>
+    <aside class="web-hero-panel" aria-labelledby="web-panel-title">
+
+        <div class="web-hero-panel-head">
+            <span class="web-hero-panel-icon" aria-hidden="true"><i data-lucide="layers"></i></span>
+            <h2 id="web-panel-title" data-i18n="web_panel_title">Packages</h2>
         </div>
-    </div>
+
+        <ul class="web-hero-plans">
+            <li><a href="#plan-starter">
+                <span class="plan-row-name" data-i18n="plan_starter_title">🚀 Starter</span>
+                <span class="plan-row-meta" data-i18n="plan_starter_pages">1–3 Pages</span>
+                <strong>$99</strong>
+            </a></li>
+            <li><a href="#plan-business">
+                <span class="plan-row-name" data-i18n="plan_business_title">💼 Business</span>
+                <span class="plan-row-meta" data-i18n="plan_business_pages">4–8 Pages</span>
+                <strong>$249</strong>
+            </a></li>
+            <li><a href="#plan-premium">
+                <span class="plan-row-name" data-i18n="plan_premium_title">👑 Premium</span>
+                <span class="plan-row-meta" data-i18n="plan_premium_pages">Unlimited Pages</span>
+                <strong>$350</strong>
+            </a></li>
+            <li><a href="#plan-ecommerce">
+                <span class="plan-row-name" data-i18n="plan_ecommerce_title">🛒 E-commerce</span>
+                <span class="plan-row-meta" data-i18n="plan_ecommerce_sub">Complete Online Store</span>
+                <strong data-i18n="web_panel_quote">Custom quote</strong>
+            </a></li>
+            <li><a href="#plan-custom">
+                <span class="plan-row-name" data-i18n="plan_custom_title">🛠️ Custom</span>
+                <span class="plan-row-meta" data-i18n="web_panel_custom_meta">Built to your needs</span>
+                <strong data-i18n="web_panel_quote">Custom quote</strong>
+            </a></li>
+        </ul>
+
+        <p class="web-hero-panel-foot">
+            <i data-lucide="check" aria-hidden="true"></i>
+            <span data-i18n="web_panel_foot">Every package: responsive design, clean code, a free consultation first.</span>
+        </p>
+
+    </aside>
 
 </section>
 
@@ -228,7 +258,7 @@
     <div class="pricing-grid">
 
         <!-- STARTER -->
-        <article class="pricing-card">
+        <article class="pricing-card" id="plan-starter">
             <div class="card-header toggle-header">
                 <div>
                     <span class="service-number" style="display:block;margin-bottom:8px;">01</span>
@@ -271,7 +301,7 @@
 
 
         <!-- BUSINESS -->
-        <article class="pricing-card">
+        <article class="pricing-card" id="plan-business">
             <div class="card-header toggle-header">
                 <div>
                     <span class="service-number" style="display:block;margin-bottom:8px;">02</span>
@@ -315,7 +345,7 @@
 
 
         <!-- PREMIUM -->
-        <article class="pricing-card popular-card">
+        <article class="pricing-card popular-card" id="plan-premium">
             <div class="card-header toggle-header">
                 <div>
                     <span class="service-number" style="display:block;margin-bottom:8px;">03</span>
@@ -362,7 +392,7 @@
 
 
         <!-- E-COMMERCE -->
-        <article class="pricing-card ecommerce-card">
+        <article class="pricing-card ecommerce-card" id="plan-ecommerce">
             <div class="card-header toggle-header">
                 <div>
                     <span class="service-number" style="display:block;margin-bottom:8px;">04</span>
@@ -410,7 +440,7 @@
 
 
         <!-- CUSTOM -->
-        <article class="pricing-card">
+        <article class="pricing-card" id="plan-custom">
             <div class="card-header toggle-header">
                 <div>
                     <span class="service-number" style="display:block;margin-bottom:8px;">05</span>
@@ -462,7 +492,7 @@
 <!-- =====================================================
      WHY CHOOSE US
 ===================================================== -->
-<section class="home-section">
+<section class="home-section web-why">
     <div class="home-section-heading">
         <span class="section-kicker" data-i18n="why_kicker">WHY KOKOS-LAB</span>
         <h2 data-i18n="why_title">A website should do more than simply exist.</h2>
@@ -487,7 +517,7 @@
 <!-- =====================================================
      PROCESS
 ===================================================== -->
-<section class="home-section">
+<section class="home-section web-process">
     <div class="home-section-heading compact-heading">
         <span class="section-kicker" data-i18n="process_kicker">THE PROCESS</span>
         <h2 data-i18n="process_title">From idea to launch.</h2>

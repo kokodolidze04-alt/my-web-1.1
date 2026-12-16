@@ -9135,3 +9135,256 @@ html.page-leaving footer {
     letter-spacing: -0.01em;
     line-height: 1.1;
 }
+
+
+/* =========================================================
+   38. SERVICES PAGE LAYOUT (myweb 4.17)
+   No dead space: hero gets a package overview on the right,
+   pricing fills full rows (3 + 2), "why" sits beside its
+   heading, process steps run in one row.
+========================================================= */
+
+/* ---------- Hero + package panel ---------- */
+
+.web-hero {
+    gap: 56px;
+    min-height: 0;
+    padding-top: 90px;
+    padding-bottom: 70px;
+}
+
+.web-hero .hero-text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.web-hero-panel {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 440px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        radial-gradient(120% 80% at 100% 0%, rgba(0,240,255,0.07), transparent 60%),
+        rgba(var(--ink),0.03);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+}
+
+.web-hero-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.web-hero-panel-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.web-hero-panel-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.web-hero-panel h2 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.web-hero-plans {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.web-hero-plans a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(var(--ink),0.025);
+    transition:
+        border-color var(--dur-fast) var(--ease-out),
+        background var(--dur-fast) var(--ease-out),
+        translate var(--dur-fast) var(--ease-out);
+}
+
+.web-hero-plans a:hover,
+.web-hero-plans a:focus-visible {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    translate: 4px 0;
+}
+
+.web-hero-plans a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.plan-row-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.plan-row-meta {
+    grid-row: 2;
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.web-hero-plans strong {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.web-hero-panel-foot {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 16px 2px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.web-hero-panel-foot svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    color: var(--accent);
+}
+
+/* pricing anchors land below the fixed nav */
+.pricing-card[id] {
+    scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+@media (max-width: 1099px) {
+
+    .web-hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+    }
+
+    .web-hero-panel {
+        flex: none;
+        width: 100%;
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .web-hero {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .web-hero-panel {
+        padding: 18px;
+    }
+
+    .web-hero-plans a {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .web-hero-plans strong {
+        grid-row: 3;
+        grid-column: 1;
+        margin-top: 4px;
+        font-size: 14px;
+    }
+}
+
+
+/* ---------- Pricing: full rows, no orphan card ---------- */
+
+@media (min-width: 1100px) {
+
+    .pricing-section .pricing-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .pricing-section .pricing-grid > .pricing-card {
+        grid-column: span 2;
+    }
+
+    .pricing-section .pricing-grid > .pricing-card:nth-child(n+4) {
+        grid-column: span 3;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1099px) {
+
+    .pricing-section .pricing-grid > .pricing-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* ---------- "Why": heading beside the cards ---------- */
+
+@media (min-width: 1000px) {
+
+    .web-why {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 56px;
+        align-items: center;
+    }
+
+    .web-why .home-section-heading {
+        margin: 0;
+        text-align: left;
+    }
+
+    .web-why .home-section-heading p {
+        margin-left: 0;
+    }
+
+    .web-why .home-service-grid {
+        margin-top: 0;
+    }
+}
+
+
+/* ---------- Process: one row of four steps ---------- */
+
+@media (min-width: 1100px) {
+
+    .web-process .process-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* "why" cards: size to their content, no blank bottom */
+.web-why .home-service-card {
+    min-height: 0;
+    height: auto;
+}
