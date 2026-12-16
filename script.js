@@ -2747,7 +2747,7 @@ const translations = {
             "Explore the projects or get in touch to start something new.",
 
         about_cta_button:
-            "Back to KOKOS-LAB",
+            "Get in touch",
 
         consult_back:
             "Back to Web Development",
@@ -3995,7 +3995,7 @@ project_appointly_preview:
             "დაათვალიერე ჩემი პროექტები, განვიხილოთ Software Developer პოზიცია ან მომიყევი იმ პროდუქტზე, რომელსაც შენი გუნდი ქმნის.",
 
         about_cta_button:
-            "KOKOS-LAB-ზე დაბრუნება",
+            "დამიკავშირდი",
 
         consult_back:
             "ვებ დეველოპმენტზე დაბრუნება",

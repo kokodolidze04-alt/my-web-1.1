@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="84 92 344 344" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="84 84 352 352" fill="none">
   <style>
     .k { stroke: #0F172A; }
     @media (prefers-color-scheme: dark) { .k { stroke: #F8FAFC; } }
   </style>
-  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="34" transform="translate(-4 0)">
-    <path d="M112 168 L204 256 L112 344" stroke="#38BDF8"/>
-    <rect x="228" y="322" width="64" height="26" rx="7" fill="#38BDF8"/>
-    <path class="k" d="M316 168 V344 M408 168 L316 256 L408 344"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
+    <path d="M100 168 L192 256 L100 344" stroke="#38BDF8"/>
+    <rect x="220" y="310" width="62" height="38" rx="8" fill="#38BDF8"/>
+    <path class="k" d="M320 168 V344 M412 168 L320 256 L412 344"/>
   </g>
 </svg>
