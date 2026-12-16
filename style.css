@@ -10754,3 +10754,70 @@ html[data-theme="light"] .about-portrait-ring-two {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   43. >_K LOGO MARK (myweb 4.23)
+   ">" and the "<" of the K mirror each other around a cursor.
+   The K follows the text colour, so it works in both themes.
+========================================================= */
+
+.logo {
+    gap: 0.75em;
+}
+
+.logo-mark {
+    flex: none;
+    width: 2.45em;
+    height: auto;
+    aspect-ratio: 336 / 216;
+    overflow: visible;
+}
+
+.logo-mark-chevron {
+    stroke: #38bdf8;
+    transition: transform 0.45s var(--ease-out);
+}
+
+.logo-mark-cursor {
+    fill: #38bdf8;
+}
+
+.logo-mark-k {
+    stroke: currentColor;
+}
+
+html[data-theme="light"] .logo-mark-chevron {
+    stroke: #0ea5e9;
+}
+
+html[data-theme="light"] .logo-mark-cursor {
+    fill: #0ea5e9;
+}
+
+/* hover: the prompt nudges forward and the cursor blinks */
+.logo:hover .logo-mark-chevron,
+.logo:focus-visible .logo-mark-chevron {
+    transform: translateX(14px);
+}
+
+.logo:hover .logo-mark-cursor,
+.logo:focus-visible .logo-mark-cursor {
+    animation: logoCursorBlink 1s steps(1, end) infinite;
+}
+
+@keyframes logoCursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-mark-chevron {
+        transition: none;
+    }
+
+    .logo:hover .logo-mark-cursor,
+    .logo:focus-visible .logo-mark-cursor {
+        animation: none;
+    }
+}
