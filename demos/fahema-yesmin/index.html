@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../templates/portfolio-v1/portfolio.css">
+</head>
+<body>
+  <div class="demo-bar" id="demo"></div>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="logo" id="logo" href="#top"></a>
+      <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <a class="btn" id="mail" href="#contact">Let's talk</a>
+    </div>
+  </nav>
+  <main id="top">
+    <header class="hero" id="hero"></header>
+    <section id="work"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Selected work</span><h2>Recent projects</h2></div><p>A few case studies: the problem, the process and the interface that came out of it.</p></div>
+      <div class="work" id="work-list"></div>
+    </div></section>
+    <section id="services"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Services</span><h2>How I can help</h2></div></div>
+      <div class="services" id="svc-list"></div>
+    </div></section>
+    <section id="process" style="padding-top:0"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Process</span><h2>From question to shipped screen</h2></div></div>
+      <div class="process" id="process-list"></div>
+    </div></section>
+    <section id="about"><div class="wrap about" id="about-body"></div></section>
+    <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact" id="contact-body"></div></div></section>
+  </main>
+  <footer><div class="wrap" id="foot"></div></footer>
+  <script>
+  window.CONFIG = {
+    name: "Fahema Yesmin",
+    role: "UX/UI Designer",
+    location: "Adelaide, Australia",
+    email: "fahemayesmin8@gmail.com",
+    demo: {
+      text: "Concept demo made by kokoslab for Fahema Yesmin. The projects and copy are sample content, not her real work.",
+      link: "https://kokoslab.com/web.html",
+      linkText: "About kokoslab"
+    },
+    theme: { bg: "#f6f1ea", ink: "#1d1a17", accent: "#c8553d", "accent-soft": "#f1d8cd" },
+    hero: {
+      status: "Available for new projects",
+      title: "Designing interfaces that feel *obvious* to use.",
+      intro: "I'm Fahema, a UX/UI designer in Adelaide. I turn research and messy requirements into clear, calm products for web and mobile."
+    },
+    stats: [
+      { value: "Web + App", label: "Product design for both" },
+      { value: "UX → UI", label: "Research, flows, visual design" },
+      { value: "AU / Remote", label: "Adelaide-based, works worldwide" }
+    ],
+    work: [
+      { title: "Clinic booking app", summary: "Booking in under a minute for a local health clinic.", tags: ["Mobile", "UX research"], device: "phone", colors: ["#e7c9b8", "#c8553d", "#f4e4da"] },
+      { title: "Farm-to-table marketplace", summary: "Web shop for South Australian growers.", tags: ["E-commerce", "Web"], device: "web", colors: ["#cfd8c4", "#5c7a4a", "#e6ecdf"] },
+      { title: "Student budgeting tool", summary: "Dashboard that makes weekly spending visible.", tags: ["Dashboard", "UI"], device: "web", colors: ["#c9d3e3", "#3c5a8a", "#e4e9f2"] },
+      { title: "Café loyalty card", summary: "A digital stamp card that replaced paper.", tags: ["Mobile", "Branding"], device: "phone", colors: ["#ead7b5", "#8a5a2b", "#f5ead6"] }
+    ],
+    services: [
+      { title: "UX research & strategy", text: "Interviews, audits and user flows that show what to build and why, before anything gets drawn." },
+      { title: "UI design & prototypes", text: "Clean, accessible interfaces in Figma with clickable prototypes you can test with real users." },
+      { title: "Design systems", text: "Reusable components and tokens so your product stays consistent as the team grows." }
+    ],
+    process: [
+      { title: "Discover", text: "Learn the business, the users and the problem worth solving." },
+      { title: "Define", text: "Map flows and wireframes and agree on the shape of the solution." },
+      { title: "Design", text: "High-fidelity UI, tested and refined in short loops." },
+      { title: "Deliver", text: "Developer-ready files, specs and support through launch." }
+    ],
+    about: {
+      title: "Good design is mostly *listening*.",
+      paragraphs: [
+        "I'm a UX/UI designer based in Adelaide, working with startups and small businesses on websites and apps.",
+        "I like starting with questions: who's using this, what are they trying to get done, and what's getting in the way? The pixels come after."
+      ],
+      tools: ["Figma", "FigJam", "Protopie", "Maze", "Notion", "Webflow"],
+      photoNote: "photo goes here"
+    },
+    contact: {
+      title: "Have a project *in mind*?",
+      text: "Tell me a little about it. I usually reply within a day."
+    },
+    socials: [
+      { label: "Behance", url: "https://www.behance.net/search/users?search=Fahema%20Yesmin" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/search/results/people/?keywords=Fahema%20Yesmin" }
+    ]
+  };
+  </script>
+  <script src="../../templates/portfolio-v1/portfolio.js"></script>
+</body>
+</html>

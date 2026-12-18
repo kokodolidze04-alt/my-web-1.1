@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <div class="demo-bar" id="demo"></div>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="logo" id="logo" href="#top"></a>
+      <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <a class="btn" id="mail" href="#contact">Let's talk</a>
+    </div>
+  </nav>
+  <main id="top">
+    <header class="hero" id="hero"></header>
+    <section id="work"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Selected work</span><h2>Recent projects</h2></div><p>A few case studies: the problem, the process and the interface that came out of it.</p></div>
+      <div class="work" id="work-list"></div>
+    </div></section>
+    <section id="services"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Services</span><h2>How I can help</h2></div></div>
+      <div class="services" id="svc-list"></div>
+    </div></section>
+    <section id="process" style="padding-top:0"><div class="wrap">
+      <div class="sec-head"><div><span class="label">Process</span><h2>From question to shipped screen</h2></div></div>
+      <div class="process" id="process-list"></div>
+    </div></section>
+    <section id="about"><div class="wrap about" id="about-body"></div></section>
+    <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact" id="contact-body"></div></div></section>
+  </main>
+  <footer><div class="wrap" id="foot"></div></footer>
+  <script>
+  /* Fill in CONFIG for each new person. Remove `demo` once the site is theirs.
+     Wrap a word in *asterisks* to make it accented italic. device: "web" or "phone". */
+  window.CONFIG = {
+    name: "First Last",
+    role: "Your Role",
+    location: "City, Country",
+    email: "hello@example.com",
+    demo: { text: "Concept demo made by kokoslab. Sample content.", link: "https://kokoslab.com/web.html", linkText: "About kokoslab" },
+    theme: { bg: "#f6f1ea", ink: "#1d1a17", accent: "#c8553d", "accent-soft": "#f1d8cd" },
+    hero: {
+      status: "Available for new projects",
+      title: "One line about what you *do* best.",
+      intro: "Two sentences: who you are, who you work with and what you make for them."
+    },
+    stats: [
+      { value: "Stat 1", label: "Short label" },
+      { value: "Stat 2", label: "Short label" },
+      { value: "Stat 3", label: "Short label" }
+    ],
+    work: [
+      { title: "Project one", summary: "One-line result.", tags: ["Tag", "Tag"], device: "phone", colors: ["#e7c9b8", "#c8553d", "#f4e4da"], link: "" },
+      { title: "Project two", summary: "One-line result.", tags: ["Tag", "Tag"], device: "web", colors: ["#cfd8c4", "#5c7a4a", "#e6ecdf"], link: "" },
+      { title: "Project three", summary: "One-line result.", tags: ["Tag", "Tag"], device: "web", colors: ["#c9d3e3", "#3c5a8a", "#e4e9f2"], link: "" },
+      { title: "Project four", summary: "One-line result.", tags: ["Tag", "Tag"], device: "phone", colors: ["#ead7b5", "#8a5a2b", "#f5ead6"], link: "" }
+    ],
+    services: [
+      { title: "Service one", text: "What it is and what the client gets." },
+      { title: "Service two", text: "What it is and what the client gets." },
+      { title: "Service three", text: "What it is and what the client gets." }
+    ],
+    process: [
+      { title: "Discover", text: "Step description." },
+      { title: "Define", text: "Step description." },
+      { title: "Design", text: "Step description." },
+      { title: "Deliver", text: "Step description." }
+    ],
+    about: {
+      title: "A short belief about your *craft*.",
+      paragraphs: ["Paragraph one.", "Paragraph two."],
+      tools: ["Tool", "Tool", "Tool"],
+      photoNote: "photo goes here"
+    },
+    contact: { title: "Have a project *in mind*?", text: "Tell me a little about it." },
+    socials: [ { label: "Behance", url: "#" }, { label: "LinkedIn", url: "#" } ]
+  };
+  </script>
+  <script src="portfolio.js"></script>
+</body>
+</html>
